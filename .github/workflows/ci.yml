@@ -18,8 +18,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Tools for images, PDF and video
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils
       - name: Tests (read_page.js, css_scan.py, dials.py, taste_index.py)
         run: python3 tests/test_taste_index.py
+      - name: Tests (intake.py and extract, on every kind of input)
+        run: python3 tests/test_intake.py
       - name: The example still builds and passes its check
         run: |
           cd examples/warm-paper

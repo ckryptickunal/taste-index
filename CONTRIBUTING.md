@@ -8,16 +8,17 @@ Attach the `scan.json` (or the `page.json` from `read_page.js`) and say which va
 
 ## Making a change
 
-1. Python 3.10 or newer, standard library only. No new dependencies and no network calls in the scripts.
-2. Run the tests: `python3 tests/test_taste_index.py`. The `read_page.js` tests need Node; they are skipped without it.
-3. Add a test for the bug or the new behaviour. Fixtures are small captures written inside the test file.
-4. If you change what the draft produces, rebuild the example and commit it:
+1. Python 3.10 or newer, standard library only. No new dependencies and no network calls in the Python scripts. Optional tools (ffmpeg, pdftoppm, Node with Playwright) are found on PATH, and a missing one turns into a plain message, never a crash. `capture.js` is the only file that opens a page, and only for `extract --capture`.
+2. Run the tests: `python3 tests/test_taste_index.py` and `python3 tests/test_intake.py`. Tests that need Node, Playwright, ffmpeg or pdftoppm are skipped without them.
+3. A new kind of input needs: a case in `intake.classify`, a branch in `taste_index.cmd_extract`, a row in `docs/INPUTS.md`, and tests for a good file and a broken one.
+4. Add a test for the bug or the new behaviour. Fixtures are small captures written inside the test file.
+5. If you change what the draft produces, rebuild the example and commit it:
    ```
    cd examples/warm-paper
    python3 ../../skills/taste-index/scripts/taste_index.py draft scan.json --id warm-paper
    python3 ../../skills/taste-index/scripts/taste_index.py check warm-paper
    ```
-5. Add a line to `CHANGELOG.md` under "Unreleased": what changed for the person using it, in one or two sentences.
+6. Add a line to `CHANGELOG.md` under "Unreleased": what changed for the person using it, in one or two sentences.
 
 ## Rules that don't bend
 

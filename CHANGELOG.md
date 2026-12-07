@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **`extract` reads anything** (2026-12-07). Give it URLs, page captures, code, screenshots in any format, PDFs, videos or folders. It measures what it can and gives every input a line saying it was used, skipped (and what to do) or failed (and why). `intake.py doctor` says what this machine can read.
+- **Videos are measured** (2026-12-07). One frame per scene for colour and layout, plus cuts a minute and how much of the time something moves, which set the Energy dial at low confidence.
+- **Pages without a browser tool** (2026-12-07). `extract --capture` opens approved URLs headless with `capture.js` (Node and Playwright), stops at login walls and bot checks, and keeps a screenshot to look at.
+- **Pictures never claim there are no shadows** (2026-12-07). Without a depth estimate, a screenshot leaves the Depth dial unread and adds no "lines, not shadows" rule. Damaged or unusual PNGs now get a reason instead of a crash.
+- **`set add-principle`** (2026-12-07). Write a principle by looking when the measurements found too few. It is marked inferred and kept when you draft again.
+
 - **New README images** (2026-12-07). The banner compares two looks on the eight dials, and a second figure shows the comparison dial by dial. They are HTML in `docs/img/src/`, redrawn with `python3 docs/img/src/render.py`.
 - **A second example, `retro-os`** (2026-12-07). A pink retro desktop look with windows and loops, so `compare` has something to compare with out of the box.
 
