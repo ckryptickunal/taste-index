@@ -5,6 +5,7 @@ names; what you keep or change is your call and your responsibility. Logos, bran
 out, and font files are never downloaded or shipped.
 
     python3 taste_index.py draft scan.json --id retro-os [--tag inspiration|our-product] [--picture "..."] [--project .]
+    python3 taste_index.py extract <anything>... --id retro-os [--estimate ...] [--capture]   URLs, captures, code, images, PDFs, videos
     python3 taste_index.py screenshot shot.png --id retro-os [--estimate radius=0 --estimate body=16 ...] [--project .]
     python3 taste_index.py set retro-os picture "Desktop software from the early 80s, printed on flat pink paper"
     python3 taste_index.py set retro-os principles                  every principle found, numbered as the next two commands use them
@@ -295,10 +296,12 @@ def components(a):
             bare = kind == "button" and not s.get("bg") and not s.get("border")
             name = ("text button" if bare else labels[kind]) + ("" if i == 0 or bare else " (second style)")
             comps.append({"name": name, "kind": kind, "rule": describe_sig(kind, s) + f" ({s['count']} on the page)", "values": s, "status": "measured"})
-    if dep.get("hint") == "borders" and not dep.get("shadows"):
+    est = a.get("method") == "estimated"
+    seen = not est or "depth" in (a.get("estimated") or {})  # pixels alone can't show that there are no shadows
+    if dep.get("hint") == "borders" and not dep.get("shadows") and seen:
         b = next(iter(dep.get("borders") or {}), None)
         comps.append({"name": "edges", "rule": f"lines instead of shadows: {b or 'thin'} borders, no shadows anywhere", "values": {"borders": dep.get("borders")},
-                      "status": "measured"})
+                      "status": "estimated" if est else "measured"})
     return comps
 
 
@@ -318,6 +321,13 @@ def motion_part(a):
                               + ", ".join(f"{d / 1000:g} s" for d in loops["durations"][:4]), loops["basis"]))
     if m.get("entrances"):
         rules.append(measured(f"{m['entrances']['count']} one-shot entrance animation(s), median {m['entrances']['median']:g} ms", "animations that run once"))
+    vm = a.get("videoMotion")
+    if vm:
+        hold = f", stills held up to {vm['longestHold']:g} s" if vm.get("longestHold") else ""
+        rules.append(measured(f"In the video: {vm['cutsPerMinute']:g} cuts a minute"
+                              + (f" (scenes about {vm['averageShot']:g} s long)" if vm.get("averageShot") else "")
+                              + f", something moving {round(vm['movingShare'] * 100)}% of the time{hold}",
+                              f"{vm['readSeconds']:g} s of {vm.get('source') or 'video'} sampled 5 times a second; a screen recording counts scrolling as movement"))
     if not rules:
         rules.append({"rule": "No motion was measured", "basis": m.get("note") or "a screenshot shows no motion", "status": "measured"})
     if loops and m.get("fadesOnly"):
@@ -330,6 +340,12 @@ def motion_part(a):
         feel = "Springy: things move and settle with a little overshoot."
     elif m.get("durations"):
         feel = "Measured: things move on smooth curves, without bounce."
+    elif vm and vm.get("energy", 50) >= 65:
+        feel = "Fast: the picture cuts often and keeps moving."
+    elif vm and vm.get("energy", 50) <= 30:
+        feel = "Unhurried: long holds, few cuts, little movement."
+    elif vm:
+        feel = "Steady: scenes change at an even pace."
     else:
         feel = None
     return {"feeling": {"text": feel, "status": "inferred"}, "ui": ui, "loops": loops, "rules": rules}
@@ -562,7 +578,11 @@ def draft(scan, iid, tag="inspiration", picture=None, source_kind=None):
                      if v.get("confidence") in ("low", "none")],
           "measured": {k: a.get(k) for k in ("radius", "depth", "space", "air", "blankRows", "whitespace", "layout", "surfaces") if a.get(k) is not None}}
     if a.get("method") == "estimated":
-        ix["unsure"].insert(0, "everything here was read from a screenshot: sizes, radii and fonts are estimates; motion is unknown")
+        what = {"video": "frames of a video", "pdf": "pages of a PDF"}.get(a.get("kind"), "a screenshot")
+        ix["unsure"].insert(0, f"everything here was read from {what}: sizes, radii and fonts are estimates"
+                            + ("; motion is measured from the video, not from interface timing" if a.get("videoMotion") else "; motion is unknown"))
+    for line in a.get("intakeNotes") or []:
+        ix["unsure"].append(line)
     ix["variables"] = variables(ix)
     return ix
 
@@ -572,9 +592,9 @@ def read_png(path):
     """(width, height, rows of (r, g, b)) for an 8-bit, non-interlaced PNG (gray, RGB, palette, with or without alpha)."""
     data = Path(path).read_bytes()
     if data[:8] != b"\x89PNG\r\n\x1a\n":
-        sys.exit("Not a PNG. Save the screenshot as PNG (most screenshot tools do), then run this again.")
-    pos, idat, plte = 8, [], None
-    while pos < len(data):
+        raise ValueError("Not a PNG. Save the screenshot as PNG (most screenshot tools do), or install ffmpeg and use extract.")
+    pos, idat, plte, w = 8, [], None, None
+    while pos + 8 <= len(data):
         n, typ = struct.unpack(">I4s", data[pos:pos + 8])
         body = data[pos + 8:pos + 8 + n]
         if typ == b"IHDR":
@@ -584,10 +604,20 @@ def read_png(path):
         elif typ == b"IDAT":
             idat.append(body)
         pos += 12 + n
+    if w is None or not idat:
+        raise ValueError("This PNG is damaged (no header or no picture data). Take the screenshot again.")
     if depth != 8 or interlace:
-        sys.exit("This PNG uses 16-bit colour or interlacing. Re-save it as an ordinary 8-bit PNG.")
+        raise ValueError("This PNG uses 16-bit colour or interlacing. Re-save it as an ordinary 8-bit PNG, or install ffmpeg and use extract.")
+    if ctype not in (0, 2, 3, 4, 6) or (ctype == 3 and not plte):
+        raise ValueError("This PNG has a colour type the reader doesn't know. Re-save it as an ordinary RGB PNG.")
     ch = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[ctype]
-    raw, stride, prev, rows, off = zlib.decompress(b"".join(idat)), w * ch, bytearray(w * ch), [], 0
+    try:
+        raw = zlib.decompress(b"".join(idat))
+    except zlib.error:
+        raise ValueError("This PNG is damaged (its picture data doesn't decompress). Take the screenshot again.")
+    stride, prev, rows, off = w * ch, bytearray(w * ch), [], 0
+    if len(raw) < h * (stride + 1):
+        raise ValueError("This PNG is cut short (it holds fewer rows than it says). Take the screenshot again.")
     for _ in range(h):
         f, line = raw[off], bytearray(raw[off + 1:off + 1 + stride])
         off += 1 + stride
@@ -665,32 +695,47 @@ ESTIMATES = {"radius": ("radius", "mostCommon"), "body": ("bodySize", None), "de
              "heading": ("headingRatio", None)}
 
 
-def cmd_screenshot(png, iid, estimates, project, tag):
-    """A screenshot as a scan file (kind "screenshot") that draft reads: colours, areas, sections and space are
-    measured from the pixels; radius, body size, depth and fonts are the agent's estimates, marked estimated."""
-    surf = measure_png(png)
-    w, h = surf.pop("size")
-    cap = {"method": "estimated", "kind": "screenshot", "tag": tag, "source": Path(png).name, "surfaces": surf,
-           "values": {"colors": {k: max(1, round(v * 1000)) for k, v in surf["areas"].items()}},
-           "layout": {"docHeight": h}, "viewport": [w, h]}
-    a = css_scan.analyse(cap)
-    a.update({"kind": "screenshot", "tag": tag, "id": iid, "method": "estimated",
-              "estimated": {}, "note": "colours, areas, sections and space were measured from the pixels; everything else is an estimate"})
+def merge_surfaces(parts):
+    """Several screenshots or frames of one look as one measurement: colour areas averaged, space averaged, sections in order."""
+    if len(parts) == 1:
+        return parts[0]
+    areas = Counter()
+    for p in parts:
+        for k, v in p["areas"].items():
+            areas[k] += v / len(parts)
+    secs, y = [], 0
+    for p in parts:
+        secs += [{**x, "y": x["y"] + y} for x in p["sections"]]
+        y += p["size"][1]
+    mean = lambda k: round(sum(p[k] for p in parts) / len(parts), 3)
+    return {"grid": parts[0]["grid"], "pageBg": areas.most_common(1)[0][0], "areas": {k: round(v, 3) for k, v in areas.most_common(16) if v >= 0.001},
+            "text": {}, "textShare": 0, "sections": secs[:40], "imagery": None, "whitespace": mean("whitespace"), "blankRows": mean("blankRows"),
+            "air": None, "gradients": 0, "size": [max(p["size"][0] for p in parts), y]}
+
+
+def apply_estimates(a, estimates):
+    """The agent's estimates (what it saw by looking) on a pixel scan, each marked estimated."""
+    a.setdefault("estimated", {})
     for e in estimates:
         k, _, v = e.partition("=")
+        k, v = k.strip(), v.strip()
         if k in ("radius", "body") and v != "full" and not re.fullmatch(r"\d+(\.\d+)?", v):
             sys.exit(f"--estimate {k}= takes a number of pixels" + (" or full" if k == "radius" else "") + f", not {v!r}.")
-        if k == "accent" and not css_scan.hex_norm(v if v.startswith("#") else "#" + v):
+        if k == "accent" and not re.fullmatch(r"#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})", v):
             sys.exit(f"--estimate accent= takes a hex colour such as #0f766e, not {v!r}.")
         if k == "accent" and not v.startswith("#"):
             v = "#" + v
+        if k == "depth" and v not in ("flat", "borders", "hard-offset", "shadow-ladder", "ring+faint-shadow", "glass"):
+            sys.exit(f"--estimate depth= takes flat, borders, hard-offset, shadow-ladder, ring+faint-shadow or glass, not {v!r}.")
         if k == "radius":
             a["radius"] = {"mostCommon": "full" if v == "full" else float(v), "control": {"px": "full" if v == "full" else float(v), "confidence": "low"}}
         elif k == "body":
             a["bodySize"] = float(v)
             a.setdefault("type", {})["body"] = {"px": float(v), "confidence": "low"}
         elif k == "depth":
-            a["depth"] = {**(a.get("depth") or {}), "hint": v, "confidence": "low"}
+            if v == "glass":
+                a["backdropBlur"] = True
+            a["depth"] = {**(a.get("depth") or {}), "hint": "borders" if v == "flat" else v, "confidence": "low"}
         elif k == "font":
             a.setdefault("type", {}).setdefault("families", []).append(v)
         elif k == "accent":
@@ -698,15 +743,208 @@ def cmd_screenshot(png, iid, estimates, project, tag):
             L, C, H = css_scan.oklch(h)
             a["color"]["accents"] = [{"hex": h, "count": 1, "oklch": [L, C, H], "sources": {"estimated": 1}, "score": 0}]
         else:
-            sys.exit(f"Unknown estimate {k}. Use radius=, body=, depth=borders|hard-offset|shadow-ladder, font=, accent=#hex")
+            sys.exit(f"Unknown estimate {k}. Use radius=, body=, depth=flat|borders|hard-offset|shadow-ladder|glass, font=, accent=#hex")
         a["estimated"][k] = v
+    return a
+
+
+def scan_from_pixels(surf, iid, tag, estimates, source, kind="screenshot"):
+    """A pixel measurement (one screenshot, or several merged) as a scan that draft reads."""
+    surf = dict(surf)
+    w, h = surf.pop("size")
+    cap = {"method": "estimated", "kind": kind, "tag": tag, "source": source, "surfaces": surf,
+           "values": {"colors": {k: max(1, round(v * 1000)) for k, v in surf["areas"].items()}},
+           "layout": {"docHeight": h}, "viewport": [w, h]}
+    a = css_scan.analyse(cap)
+    a.update({"kind": kind, "tag": tag, "id": iid, "method": "estimated", "estimated": {},
+              "note": "colours, areas, sections and space were measured from the pixels; everything else is an estimate"})
+    apply_estimates(a, estimates)
     a["summary"] = css_scan.summarize(a)
+    return a
+
+
+def write_scan(project, iid, a):
     out = root_dir(project) / "_scans" / f"{iid}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(a, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
+def cmd_screenshot(png, iid, estimates, project, tag):
+    """A screenshot as a scan file (kind "screenshot") that draft reads: colours, areas, sections and space are
+    measured from the pixels; radius, body size, depth and fonts are the agent's estimates, marked estimated."""
+    try:
+        surf = measure_png(png)
+    except ValueError as e:
+        sys.exit(str(e))
+    except OSError as e:
+        sys.exit(f"Can't open {png}: {e.strerror}.")
+    a = scan_from_pixels(surf, iid, tag, estimates, Path(png).name)
+    out = write_scan(project, iid, a)
     print(f"wrote {out} (kind screenshot): page {surf['pageBg']}, {len(surf['areas'])} colours, {len(a['surfaces']['order'])} section band(s), "
           f"{pct(surf['whitespace'])} whitespace, {pct(surf['blankRows'])} blank rows")
     print("Next: taste_index.py draft " + str(out) + f" --id {iid}")
+    return out
+
+
+def combine_motion(ms):
+    """Several videos: weighted by the seconds read."""
+    if len(ms) == 1:
+        return ms[0]
+    tot = sum(m["readSeconds"] for m in ms) or 1
+    wavg = lambda k: round(sum((m.get(k) or 0) * m["readSeconds"] for m in ms) / tot, 3)
+    return {"source": ", ".join(m["source"] for m in ms), "readSeconds": round(tot, 1), "cuts": sum(m["cuts"] for m in ms),
+            "cutsPerMinute": round(sum(m["cuts"] for m in ms) / (tot / 60), 1), "movingShare": wavg("movingShare"),
+            "movementLevel": wavg("movementLevel"), "averageShot": None, "longestHold": max(m["longestHold"] for m in ms),
+            "energy": round(wavg("energy")), "videos": len(ms)}
+
+
+def cmd_extract(inputs, iid, tag, estimates, project, capture=False):
+    """Anything the person gave (URLs, page captures, code, images, PDFs, videos, folders), read as far as this machine
+    allows, merged into one scan, then drafted. Every input gets a line: used, skipped (and what to do) or failed (and why)."""
+    import shutil
+    import intake
+    if not ID_RE.match(iid):
+        sys.exit("Give the index a short name for the look, not the brand: lowercase letters, digits and hyphens (for example retro-os).")
+    if not inputs:
+        sys.exit("Give at least one input: a URL, a file or a folder.")
+    work = root_dir(project) / "_scans" / f"{iid}.intake"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    log, caps, scans, code, pngs, motions, urls = [], [], [], [], [], [], []
+
+    def note(c, status, detail):
+        log.append({"input": c["input"], "kind": c["kind"], "status": status, "detail": detail})
+
+    for n, c in enumerate(intake.expand(inputs), 1):
+        k, src = c["kind"], c["input"]
+        try:
+            if k == "url":
+                if capture:
+                    urls.append(c)
+                else:
+                    note(c, "skipped", "a page is read in a browser: run read_page.js in your browser tool and give the saved JSON, "
+                                       "or run extract again with --capture (Node and Playwright) once the person said yes to this URL")
+            elif k == "figma":
+                note(c, "skipped", c["how"])
+            elif k in ("missing", "unknown", "folder"):
+                note(c, "failed" if k == "missing" else "skipped", c["how"])
+            elif k == "page-capture":
+                caps.append(css_scan.load_capture(src))
+                note(c, "used", "the page as the browser drew it")
+            elif k == "scan":
+                scans.append(json.loads(Path(src).read_text(encoding="utf-8")))
+                note(c, "used", "a scan made earlier")
+            elif k == "code":
+                code.append(src)
+                note(c, "used", "declared values from code")
+            elif k in ("png", "image"):
+                p, _ = intake.to_png(src, work / f"image-{n}.png")
+                pngs.append((p, Path(src).name))
+                note(c, "used", "colours, areas, sections and space from the pixels")
+            elif k == "pdf":
+                (work / f"pdf-{n}").mkdir()
+                pages = intake.pdf_pages(src, work / f"pdf-{n}")
+                pngs += [(p, f"{Path(src).name} page {i}") for i, p in enumerate(pages, 1)]
+                note(c, "used", f"{len(pages)} page(s) as pictures")
+            elif k in ("video", "gif"):
+                info = intake.probe(src)
+                if k == "gif" and info["frames"] <= 1:
+                    p, _ = intake.to_png(src, work / f"image-{n}.png")
+                    pngs.append((p, Path(src).name))
+                    note(c, "used", "a still GIF, read like a screenshot")
+                    continue
+                m = intake.video_motion(src, info)
+                m["source"] = Path(src).name
+                (work / f"video-{n}").mkdir()
+                frames = intake.video_frames(src, work / f"video-{n}", intake.scene_times(m, info["duration"]))
+                pngs += [(p, f"{Path(src).name} frame") for p in frames]
+                motions.append(m)
+                note(c, "used", f"{len(frames)} frame(s), one per scene; {m['cuts']} cut(s) and movement over {m['readSeconds']:g} s"
+                     + (f" (only the first {intake.MAX_SECONDS} s)" if (info["duration"] or 0) > intake.MAX_SECONDS else ""))
+        except intake.IntakeError as e:
+            note(c, "failed", str(e))
+        except (ValueError, OSError, KeyError) as e:
+            note(c, "failed", f"could not be read: {e}")
+    if urls:
+        node = shutil.which("node")
+        if not node:
+            for c in urls:
+                note(c, "skipped", "--capture needs Node and Playwright; run read_page.js in a browser tool instead")
+        else:
+            import subprocess
+            try:
+                r = subprocess.run([node, str(HERE / "capture.js"), *[c["input"] for c in urls], "--out", str(work / "pages")],
+                                   capture_output=True, text=True, timeout=120 + 60 * len(urls))
+                res = json.loads(r.stdout or "{}").get("pages") or []
+                if not res:
+                    raise ValueError((r.stderr or "no answer").strip().splitlines()[-1])
+            except (ValueError, subprocess.TimeoutExpired) as e:
+                res = [{"url": c["input"], "ok": False, "reason": str(e)} for c in urls]
+            for c, pg in zip(urls, res):
+                if pg.get("ok"):
+                    caps.append(css_scan.load_capture(pg["json"]))
+                    note(c, "used", f"captured in a headless browser; screenshot at {pg['png']}")
+                else:
+                    note(c, "failed", pg.get("reason") or "not captured")
+    notes = []
+    if caps:
+        try:
+            notes += [f"pages: {w}" for w in css_scan.look_differences(caps)]
+            a = css_scan.analyse(css_scan.merge_captures(caps))
+        except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+            sys.exit("A page capture is incomplete or from another tool: run read_page.js on the page again and save its whole output, "
+                     "exactly as it was returned.")
+        a["kind"] = "url"
+        if code:
+            notes.append("code files were given too; the live page's measurement was used and the declared values were not merged")
+    elif code:
+        cap = css_scan.scan_files(code)
+        if not cap.get("files"):
+            sys.exit("No CSS, token or code file with style values was found in: " + ", ".join(code))
+        cap["source"] = ", ".join(Path(x).name for x in code)
+        a = css_scan.analyse(cap)
+        a["kind"] = "code"
+    elif scans:
+        a = scans[0]
+        if len(scans) > 1:
+            notes.append(f"{len(scans)} scans were given; only the first was used (merge pages with css_scan.py --from-json)")
+    elif pngs:
+        parts = []
+        for p, label in pngs:
+            try:
+                parts.append(measure_png(p))
+            except ValueError as e:
+                log.append({"input": label, "kind": "png", "status": "failed", "detail": str(e)})
+        if not parts:
+            a = None
+        else:
+            kind = "video" if motions and all(lbl.endswith("frame") for _, lbl in pngs) else "screenshot"
+            src = ", ".join(dict.fromkeys(lbl.replace(" frame", "") for _, lbl in pngs))
+            a = scan_from_pixels(merge_surfaces(parts), iid, tag, estimates, src, kind)
+            a["pages"] = len(parts)
+            if not estimates:
+                notes.append("no estimates were given: look at the pictures, then extract again with --estimate radius=, body=, depth=, font= and accent=")
+    else:
+        a = None
+    if (caps or code or scans) and estimates:
+        notes.append("--estimate is only used for pictures; this index was measured from a page or code")
+    if (caps or code or scans) and pngs:
+        notes.append(f"{len(pngs)} picture(s) were given too; the page or code measurement was used, and the pictures are kept to look at in {work}")
+    print("Inputs:")
+    for x in log:
+        print(f"  {x['status']:<8} {x['kind']:<13} {x['input']}\n           {x['detail']}")
+    if a is None:
+        sys.exit("Nothing could be measured from these inputs. Fix one of the lines above (each says what to do), then run extract again.")
+    if motions:
+        a["videoMotion"] = combine_motion(motions)
+    a["intake"] = log
+    a["intakeNotes"] = notes
+    for line in notes:
+        print("note: " + line)
+    out = write_scan(project, iid, a)
+    print(f"wrote {out}")
+    cmd_draft(str(out), iid, tag, None, project)
     return out
 
 
@@ -969,7 +1207,9 @@ def cmd_draft(scan_path, iid, tag, picture, project):
             ix["picture"] = old["picture"]
         fresh = {x["key"]: x for x in ix["principles"]}
         for q in old.get("principles") or []:
-            if q.get("key") in fresh:
+            if q.get("added"):  # written by hand: kept as it is
+                ix["principles"].append(q)
+            elif q.get("key") in fresh:
                 fresh[q["key"]]["why"], fresh[q["key"]]["keep"] = q.get("why") or fresh[q["key"]]["why"], q.get("keep", True)
         ix["never"] += [n for n in old.get("never") or [] if n.get("status") == "inferred" and n not in ix["never"]]
         if (old.get("motion") or {}).get("feeling", {}).get("text") not in (None, ix["motion"]["feeling"]["text"]):
@@ -986,7 +1226,8 @@ def cmd_draft(scan_path, iid, tag, picture, project):
     print(f"Drafted taste index {iid} in {p}")
     print(f"  {len(ix['colors'])} colours with jobs, {len(ix['type'])} type roles, {len(ix['components'])} components, "
           f"{len(ix['motion']['rules'])} motion rules, {len(ix['voice'])} voice rules, {len(ix['never'])} Never items, {len(ix['variables'])} variables")
-    print(f"  {len(kept)} principle(s) kept of {len(ix['principles'])} found: " + "; ".join(x["name"] for x in kept))
+    print(f"  {len(kept)} principle(s) kept of {len(ix['principles'])} found: " + ("; ".join(x["name"] for x in kept) or
+          "none yet. Pictures alone show few rules: add estimates (--estimate) or a page capture, and write principles by looking"))
     print("  on the scale: " + (", ".join(f"{k} {v}" for k, v in ix["dials"].items()) or "no dial could be read"))
     print("Now: look at the pages, write the picture, rewrite each why that is wrong, add inferred Never items, then build and check.")
     print("Notice to show the person when you present it: " + NOTICE)
@@ -1006,6 +1247,8 @@ def _nth(items, raw, what):
 def cmd_set(iid, field, rest, project, drop=None, keep=None, inferred=True):
     ix = load_index(project, iid)
     text = " ".join(rest[1:] if field == "why" else rest).strip()
+    if field == "add-principle":
+        text = "x"
     if field == "principles":  # print the numbering the other commands use
         for i, p in enumerate(ix["principles"], 1):
             print(f"{i}. [{'kept' if p.get('keep') else 'dropped'}] {p['name']}: {p['fact']}")
@@ -1029,8 +1272,15 @@ def cmd_set(iid, field, rest, project, drop=None, keep=None, inferred=True):
             ix["never"].append({"rule": text.rstrip("."), "basis": "judgement from looking at the pages", "status": "inferred"})
     elif field == "feeling":
         ix["motion"]["feeling"] = {"text": text, "status": "inferred"}
+    elif field == "add-principle":  # from looking, when the measurements found too few (pictures, a short video)
+        if len(rest) != 3 or not all(x.strip() for x in rest):
+            sys.exit('add-principle takes three quoted parts: "Name" "what you see" "why it matters"')
+        name, fact, why = (x.strip() for x in rest)
+        ix["principles"].append({"key": "added-" + slug(name), "name": name, "fact": fact, "why": why, "keep": True,
+                                 "status": "inferred", "whyStatus": "inferred", "added": True})
     else:
-        sys.exit("set takes: picture, principles, why N, principle N --keep|--drop, never \"...\" | never --drop N, feeling")
+        sys.exit("set takes: picture, principles, why N, principle N --keep|--drop, add-principle \"Name\" \"fact\" \"why\", "
+                 "never \"...\" | never --drop N, feeling")
     save_index(project, ix)
     cmd_build(iid, project, quiet=True)
     print(f"updated {iid}: {field}")
@@ -1143,6 +1393,12 @@ def main():
     s.add_argument("--id", required=True)
     s.add_argument("--tag", default="inspiration", choices=["inspiration", "our-product"])
     s.add_argument("--estimate", action="append", default=[])
+    x = sub.add_parser("extract", help="anything: URLs, captures, code, images, PDFs, videos, folders")
+    x.add_argument("inputs", nargs="+")
+    x.add_argument("--id", required=True)
+    x.add_argument("--tag", default="inspiration", choices=["inspiration", "our-product"])
+    x.add_argument("--estimate", action="append", default=[])
+    x.add_argument("--capture", action="store_true", help="open URLs with capture.js (Node and Playwright); only after the person said yes")
     st = sub.add_parser("set")
     st.add_argument("id")
     st.add_argument("field")
@@ -1164,6 +1420,8 @@ def main():
         cmd_draft(a.scan, a.id, a.tag, a.picture, a.project)
     elif a.cmd == "screenshot":
         cmd_screenshot(a.png, a.id, a.estimate, a.project, a.tag)
+    elif a.cmd == "extract":
+        cmd_extract(a.inputs, a.id, a.tag, a.estimate, a.project, a.capture)
     elif a.cmd == "set":
         if a.field == "never" and a.drop == "yes":
             sys.exit("never --drop takes the number of the item to remove (TASTE-INDEX.md lists them in order).")
@@ -1182,4 +1440,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit("Stopped.")
+    except json.JSONDecodeError as e:
+        sys.exit(f"A JSON file could not be read (line {e.lineno}): is it the whole output, saved as it was returned?")
+    except FileNotFoundError as e:
+        sys.exit(f"No such file: {e.filename}")
+    except PermissionError as e:
+        sys.exit(f"Not allowed to read or write {e.filename}")

@@ -56,9 +56,20 @@ rm -rf .ti-tmp
 
 The agent asks before reading any page, measures a few pages, drafts the index, writes the picture and the reasons by looking, and shows you the result. It doesn't make your project follow an index until you pick one.
 
+## Give it anything
+
+A link, a capture of a page, a screenshot in any format, a folder of screens, a PDF brand book, a screen recording or a video. `extract` works out what each one is, measures what it can, and says in plain words what it skipped and why. One broken file never stops the rest.
+
+```
+python3 skills/taste-index/scripts/taste_index.py extract home.png about.jpg demo.mp4 brand.pdf --id my-look --estimate radius=8
+python3 skills/taste-index/scripts/intake.py doctor     # what this machine can read, and how to add the rest
+```
+
+Pages are measured best: colours by role, type, components, motion timing. Pictures give colours, areas and layout, and you add what you see (corners, body size, depth, fonts). Videos give scenes for colour and layout, and measured cuts and movement for the Energy dial. [`docs/INPUTS.md`](docs/INPUTS.md) lists every input, what it gives, what it needs, and what to do when one fails.
+
 ## Use it by hand
 
-Python 3.10 or newer. Standard library only, nothing to install, no network calls.
+Python 3.10 or newer, standard library only. Captures, code and PNG need nothing else. Other image formats, PDF and video use ffmpeg or pdftoppm if they are installed. The Python scripts make no network calls. `capture.js` opens a page only when you run it with `--capture`.
 
 ```
 TI=skills/taste-index/scripts
@@ -82,7 +93,7 @@ python3 $TI/taste_index.py build warm-paper && python3 $TI/taste_index.py check 
 python3 $TI/taste_index.py use warm-paper --fonts free
 ```
 
-Only have a screenshot? `taste_index.py screenshot shot.png --id my-look --estimate radius=0 --estimate body=16` reads colours, areas, sections and blank space from the pixels, and marks your estimates as estimated. It can't read motion.
+Only have pictures or a video? `taste_index.py extract shot.png --id my-look --estimate radius=0 --estimate body=16` reads colours, areas, sections and blank space from the pixels and marks your estimates as estimated. When the pictures show fewer than five principles, add your own with `set my-look add-principle "Name" "what you see" "why it matters"`.
 
 ## What it keeps, and what it never takes
 
@@ -96,14 +107,16 @@ It never holds logos, brand names, imagery or written copy. Voice is counts only
 skills/taste-index/
   SKILL.md                 the workflow for agents
   scripts/read_page.js     runs in the browser; reads computed styles by role, returns JSON, sends nothing
+  scripts/intake.py        sorts any input (URL, capture, code, image, PDF, video, folder); doctor and check
+  scripts/capture.js       optional: opens approved URLs headless (Node and Playwright) and runs read_page.js
   scripts/css_scan.py      measures a capture, CSS files or token files
   scripts/dials.py         places a measurement on the eight dials
   scripts/taste_index.py   drafts, edits, builds, checks, compares and follows indexes
   references/scale.json    the eight dials and their maps
-docs/                      FORMAT.md, SCALE.md, and img/src/ (the README images as HTML; render.py redraws them)
+docs/                      FORMAT.md, SCALE.md, INPUTS.md, and img/src/ (the README images as HTML; render.py redraws them)
 examples/warm-paper/       a scan and the index built from it (an invented site)
 examples/retro-os/         a second look to compare with
-tests/                     python3 tests/test_taste_index.py (the read_page.js tests need Node)
+tests/                     test_taste_index.py and test_intake.py (some need Node, ffmpeg or pdftoppm; skipped without)
 ```
 
 ## Where it comes from

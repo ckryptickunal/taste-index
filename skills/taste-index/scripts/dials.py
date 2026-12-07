@@ -218,7 +218,7 @@ def fit(scan, tag="inspiration"):
 
     tag: inspiration (a look you admire), our-product (your own product) or competitor (read only, nothing is placed)."""
     kind = scan.get("kind") or ("url" if scan.get("method") == "computed" else "code")
-    conf_kind = {"url": "url", "code": "url", "figma": "figma", "screenshot": "screenshot", "pdf": "screenshot"}.get(kind, "url")
+    conf_kind = {"url": "url", "code": "url", "figma": "figma", "screenshot": "screenshot", "pdf": "screenshot", "video": "screenshot"}.get(kind, "url")
     m = scan.get("measurements") or scan
     out, notes = {}, []
 
@@ -261,7 +261,9 @@ def fit(scan, tag="inspiration"):
     shadows = dep.get("shadows") or m.get("shadows") or []
     if m.get("backdropBlur"):
         add("depth", 90, conf("depth"), "backdrop blur on controls (glass)")
-    elif dep.get("hint") or "shadows" in dep or "shadows" in m:  # nothing measured about depth: leave the dial unread
+    elif (dep.get("hint") or "shadows" in dep or "shadows" in m) and not (
+            m.get("method") == "estimated" and "depth" not in (m.get("estimated") or {})):  # nothing measured about depth (pixels
+        # can't show a missing shadow): leave the dial unread
         hint = dep.get("hint") or ("borders" if not shadows else "shadow-ladder")
         v = DEPTH_HINT.get(hint, 40)
         al = shadow_strength(dep, shadows) or 0
@@ -323,6 +325,10 @@ def fit(scan, tag="inspiration"):
             v = lv if v is None else max(v, lv)
             why.append(f"{loops['count']} loop(s) always running, {loops.get('character')}")
         add("energy", v, conf("energy") if mo.get("durationMultiplier") else "low", "; ".join(why))
+    vm = m.get("videoMotion")
+    if vm and "energy" not in out and vm.get("energy") is not None:
+        add("energy", vm["energy"], "low", f"video: {vm.get('cutsPerMinute')} cuts a minute, moving {round(float(vm.get('movingShare') or 0) * 100)}% "
+            "of the time (how a film is cut, not how the interface moves)")
     notes.append("Brand presence is never inferred: it starts at 50 and is yours to decide.")
     if tag == "competitor":
         out = {}
