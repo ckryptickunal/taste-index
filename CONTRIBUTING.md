@@ -1,0 +1,33 @@
+# Contributing
+
+Thanks for taking a look. Small, focused pull requests are easiest to review.
+
+## Reporting a wrong measurement
+
+Attach the `scan.json` (or the `page.json` from `read_page.js`) and say which value looks wrong and what you expected. A scan holds measured values and counts, not the page's text, but check it before you post it publicly.
+
+## Making a change
+
+1. Python 3.10 or newer, standard library only. No new dependencies and no network calls in the scripts.
+2. Run the tests: `python3 tests/test_taste_index.py`. The `read_page.js` tests need Node; they are skipped without it.
+3. Add a test for the bug or the new behaviour. Fixtures are small captures written inside the test file.
+4. If you change what the draft produces, rebuild the example and commit it:
+   ```
+   cd examples/warm-paper
+   python3 ../../skills/taste-index/scripts/taste_index.py draft scan.json --id warm-paper
+   python3 ../../skills/taste-index/scripts/taste_index.py check warm-paper
+   ```
+5. Add a line to `CHANGELOG.md` under "Unreleased": what changed for the person using it, in one or two sentences.
+
+## Rules that don't bend
+
+- An index never holds logos, brand names, imagery or written copy. Voice stays counts.
+- Font files are never downloaded or shipped. A face is named next to a free substitute.
+- Brand presence is never read from a reference.
+- The notice is part of every index, and `check` fails without it.
+- Every line in an index says whether it was measured, estimated or inferred.
+- `read_page.js` only reads the page. It never sends anything anywhere.
+
+## Changing the scale
+
+The dials live in `skills/taste-index/references/scale.json` and are read by `scripts/dials.py`. A change to an anchor moves every index that uses it, so say in the pull request which sites you measured before and after, and what moved.

@@ -1,0 +1,290 @@
+{
+ "name": "Taste Index scale",
+ "version": 1,
+ "about": "Eight dials from 0 to 100. Each dial has two ends and a default of 50 (Depth 40). The fitter (scripts/dials.py) reads a measured page and runs each dial's map backwards: from a measured value to the dial position that would produce it. 'drives' holds only the maps the fitter reads.",
+ "range": [
+  0,
+  100
+ ],
+ "dials": [
+  {
+   "id": "expression",
+   "left": "productive",
+   "right": "expressive",
+   "default": 50,
+   "definition": "How much the interface performs on everyday screens.",
+   "drives": [
+    {
+     "param": "type.ratio",
+     "map": {
+      "kind": "bands",
+      "bands": [
+       [
+        0,
+        33,
+        1.2
+       ],
+       [
+        34,
+        66,
+        1.25
+       ],
+       [
+        67,
+        100,
+        1.333
+       ]
+      ]
+     }
+    }
+   ],
+   "readFrom": "the display-to-body type ratio (a modular ratio only); one page can mislead",
+   "confidence": {
+    "url": "medium",
+    "figma": "medium",
+    "screenshot": "medium"
+   }
+  },
+  {
+   "id": "brandPresence",
+   "left": "native",
+   "right": "brand-led",
+   "default": 50,
+   "definition": "How much the product looks like its own brand versus the platform it runs on.",
+   "drives": [],
+   "readFrom": "expresses the person's intent; copying it copies identity",
+   "confidence": {
+    "url": "none",
+    "figma": "none",
+    "screenshot": "none"
+   }
+  },
+  {
+   "id": "density",
+   "left": "spacious",
+   "right": "compact",
+   "default": 50,
+   "definition": "How much information fits on a screen.",
+   "drives": [
+    {
+     "param": "control.height.md",
+     "map": {
+      "kind": "bands",
+      "bands": [
+       [
+        0,
+        33,
+        48
+       ],
+       [
+        34,
+        66,
+        40
+       ],
+       [
+        67,
+        100,
+        32
+       ]
+      ]
+     }
+    }
+   ],
+   "readFrom": "body size, control heights, the gap between blocks of text in type sizes and the share of the height left blank (each space measure counts 1.5 against body size 1)",
+   "confidence": {
+    "url": "high",
+    "figma": "high",
+    "screenshot": "medium"
+   }
+  },
+  {
+   "id": "energy",
+   "left": "calm",
+   "right": "energetic",
+   "default": 50,
+   "definition": "How lively the interface feels in motion and intensity.",
+   "drives": [
+    {
+     "param": "motion.durationMultiplier",
+     "map": {
+      "kind": "anchors",
+      "points": [
+       [
+        0,
+        0.8
+       ],
+       [
+        50,
+        1.0
+       ],
+       [
+        100,
+        1.2
+       ]
+      ]
+     }
+    }
+   ],
+   "readFrom": "UI transition durations (median / 275 ms gives a speed multiplier) and overshoot; colour fades alone read calm; loops that always run count by their easing, never their length",
+   "confidence": {
+    "url": "medium",
+    "figma": "low",
+    "screenshot": "none"
+   }
+  },
+  {
+   "id": "roundness",
+   "left": "sharp",
+   "right": "soft",
+   "default": 50,
+   "definition": "Corner radius of the default control and everything derived from it.",
+   "drives": [
+    {
+     "param": "radius.control",
+     "map": {
+      "kind": "bands",
+      "bands": [
+       [
+        0,
+        12,
+        0
+       ],
+       [
+        13,
+        25,
+        2
+       ],
+       [
+        26,
+        37,
+        4
+       ],
+       [
+        38,
+        47,
+        6
+       ],
+       [
+        48,
+        60,
+        8
+       ],
+       [
+        61,
+        80,
+        12
+       ],
+       [
+        81,
+        92,
+        16
+       ],
+       [
+        93,
+        100,
+        "full"
+       ]
+      ]
+     }
+    }
+   ],
+   "readFrom": "mode of control radius",
+   "confidence": {
+    "url": "high",
+    "figma": "high",
+    "screenshot": "medium"
+   }
+  },
+  {
+   "id": "depth",
+   "left": "flat",
+   "right": "deep",
+   "default": 40,
+   "definition": "How strongly surfaces separate in the third dimension (ordinal bands of depth models).",
+   "drives": [],
+   "readFrom": "shadow layers and their strength, hard offset shadows, borders, windows and frames drawn with boxes, backdrop blur",
+   "confidence": {
+    "url": "high",
+    "figma": "high",
+    "screenshot": "medium"
+   }
+  },
+  {
+   "id": "colorfulness",
+   "left": "monochrome",
+   "right": "vivid",
+   "default": 50,
+   "definition": "How much chroma the palette carries and how much of the screen it covers.",
+   "drives": [
+    {
+     "param": "color.accentChroma.hct",
+     "map": {
+      "kind": "anchors",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        20,
+        10
+       ],
+       [
+        50,
+        34
+       ],
+       [
+        75,
+        48
+       ],
+       [
+        100,
+        "max"
+       ]
+      ]
+     }
+    }
+   ],
+   "readFrom": "share of the page painted in colour (3 parts) and accent chroma (2 parts); surface chroma, accent count",
+   "confidence": {
+    "url": "high",
+    "figma": "high",
+    "screenshot": "high"
+   }
+  },
+  {
+   "id": "warmth",
+   "left": "cool/formal",
+   "right": "warm/friendly",
+   "default": 50,
+   "definition": "Temperature of the neutrals and formality of the details around them.",
+   "drives": [],
+   "readFrom": "the hue and chroma of the neutral greys (OKLCH)",
+   "confidence": {
+    "url": "high",
+    "figma": "high",
+    "screenshot": "high"
+   }
+  }
+ ],
+ "sources": {
+  "url": {
+   "reads": "computed CSS incl. transitions and linear() springs"
+  },
+  "figma": {
+   "reads": "variables incl. timing/easing, styles, effects, prototype motion"
+  },
+  "screenshot": {
+   "reads": "colors, areas, approx sizes and radii, depth cues, colorfulness/complexity metrics",
+   "cannotRead": [
+    "motion",
+    "exact spacing",
+    "dark mode",
+    "states"
+   ]
+  }
+ },
+ "neverInferred": [
+  "brandPresence"
+ ]
+}

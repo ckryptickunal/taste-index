@@ -1,0 +1,53 @@
+/* Taste Index: warm-paper. Every value is a variable; the classes below use only these variables.
+   This index keeps the reference's exact measured values, colours and font names, as first presented. Using them, changing them or replacing them is your call and your responsibility, including any rights in what you keep. Logos, brand names, imagery and written copy are never part of it, and font files are never downloaded or shipped: a font is named, with a free substitute. */
+:root {
+  --ti-color-ground: #f6f3ec;
+  --ti-color-ink: #1b1a17;
+  --ti-color-muted: #6e675c;
+  --ti-color-accent: #2f5d50;
+  --ti-color-c-1: #e2dccf;
+  --ti-font-display: "Canela Text", "Newsreader", ui-serif, Georgia, serif;
+  --ti-size-display: 40px;
+  --ti-size-display-max: 64px;
+  --ti-weight-display: 400;
+  --ti-tracking-display: -0.01em;
+  --ti-leading-display: 1.1;
+  --ti-font-text: "Inter", system-ui, sans-serif;
+  --ti-size-text: 17px;
+  --ti-weight-text: 400;
+  --ti-tracking-text: 0em;
+  --ti-leading-text: 1.6;
+  --ti-font-nav: "Inter", system-ui, sans-serif;
+  --ti-size-nav: 12px;
+  --ti-weight-nav: 500;
+  --ti-tracking-nav: 0.12em;
+  --ti-case-nav: uppercase;
+  --ti-radius-control: 2px;
+  --ti-border-width: 1px;
+  --ti-color-border: #e2dccf;
+  --ti-shadow: none;
+  --ti-shadow-card: none;
+  --ti-space-unit: 8px;
+  --ti-block-gap: 2.7em;
+  --ti-measure: 640px;
+  --ti-duration-ui: 160ms;
+  --ti-ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ti { background: var(--ti-color-ground); color: var(--ti-color-ink); font-family: var(--ti-font-text); font-size: var(--ti-size-text, 16px); line-height: var(--ti-leading-text, 1.5); letter-spacing: var(--ti-tracking-text, 0); }
+.ti-display { font-family: var(--ti-font-display); font-size: var(--ti-size-display, 48px); font-weight: var(--ti-weight-display, 600); letter-spacing: var(--ti-tracking-display, 0); line-height: var(--ti-leading-display, 1.05); text-transform: var(--ti-case-display, none); margin: 0; }
+.ti-button { font: inherit; font-family: var(--ti-font-text); display: inline-flex; align-items: center; min-height: 24px; height: 34px; padding: 0 12px; border-radius: var(--ti-radius-control, 0px); background: #1b1a17; color: #f6f3ec; border: 0; font-size: 14px; font-weight: 500; text-transform: none; letter-spacing: 0em; cursor: pointer; transition: background-color var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease), color var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease), border-color var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease), opacity var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease); }
+.ti-button:hover { opacity: .82; }
+.ti-button:focus-visible, .ti-link:focus-visible { outline: 2px solid var(--ti-color-accent, currentColor); outline-offset: 2px; }
+.ti-link { color: var(--ti-color-accent, currentColor); text-decoration: underline; text-underline-offset: .2em; transition: color var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease), opacity var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease); }
+.ti-link:hover { opacity: .7; }
+.ti-chip { display: inline-block; background: var(--ti-color-ink, #111); color: var(--ti-color-ground); font-family: var(--ti-font-text); font-size: 12px; padding: 2px 6px; border-radius: var(--ti-radius-control, 0px); text-transform: none; letter-spacing: 0em; }
+.ti-nav { font-family: var(--ti-font-nav); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: #6e675c; text-decoration: none; }
+.ti-card { background: var(--ti-color-ground); border: var(--ti-border-width, 0px) solid var(--ti-color-border, var(--ti-color-ink)); border-radius: var(--ti-radius-container, var(--ti-radius-control, 0px)); box-shadow: var(--ti-shadow-card, none); padding: 16px; }
+.ti-window { border: var(--ti-border-width, 0px) solid var(--ti-color-border, var(--ti-color-ink)); border-radius: var(--ti-radius-container, 0); background: var(--ti-color-ground); box-shadow: var(--ti-shadow-card, none); overflow: hidden; }
+.ti-window__bar { background: var(--ti-color-ink); color: var(--ti-color-ground); height: var(--ti-window-bar-height, 24px); display: flex; align-items: center; padding: 0 8px; font-family: var(--ti-font-text); font-size: 13px; }
+.ti-window__body { margin: 0 var(--ti-frame-band, 0) var(--ti-frame-band, 0); background: var(--ti-color-ground); border: var(--ti-border-width, 0px) solid var(--ti-color-border, var(--ti-color-ink)); border-top: 0; padding: 12px; }
+.ti-mono { font-family: ui-monospace, monospace; }
+@keyframes ti-loop { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .15; } }
+.ti-loop { animation: ti-loop var(--ti-duration-loop, 2000ms) var(--ti-ease-loop, linear) infinite; }
+@media (prefers-reduced-motion: reduce) { .ti-loop { animation: none; } .ti * { transition-duration: 0ms !important; } }
+.ti-world-1 { background: var(--ti-color-ground); color: var(--ti-color-ink); }

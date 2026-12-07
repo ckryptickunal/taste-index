@@ -1,0 +1,578 @@
+{
+ "v": 1,
+ "kind": "taste-index",
+ "id": "warm-paper",
+ "date": "2026-12-07",
+ "tag": "inspiration",
+ "source": "paper-studio.example",
+ "pages": 1,
+ "method": "computed",
+ "notice": "This index keeps the reference's exact measured values, colours and font names, as first presented. Using them, changing them or replacing them is your call and your responsibility, including any rights in what you keep. Logos, brand names, imagery and written copy are never part of it, and font files are never downloaded or shipped: a font is named, with a free substitute.",
+ "picture": {
+  "text": "A studio's notebook: dark ink on cream paper, one green pencil mark per page",
+  "status": "inferred"
+ },
+ "principles": [
+  {
+   "key": "paper",
+   "name": "Warm paper, not white",
+   "fact": "the ground is #f6f3ec",
+   "why": "Off-white and near-black feel printed and calm, not screen-bright.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "space",
+   "name": "A lot of empty space",
+   "fact": "blocks of text sit 2.7 type sizes apart; 45% of the page height is blank",
+   "why": "Space makes each block feel considered and gives the reader time.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "accent",
+   "name": "One accent, used sparingly",
+   "fact": "#2f5d50 on coloured words, focus rings, the accent token; 0.3% of the page is in colour",
+   "why": "Colour is rare, so where it appears it means something.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "voices",
+   "name": "Two voices",
+   "fact": "Inter for text, navigation; Canela Text for display",
+   "why": "The face tells you who is speaking, so the kinds of text never blur together.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "corners",
+   "name": "Corners barely softened",
+   "fact": "2 px on controls",
+   "why": "A hint of rounding takes the edge off without turning soft.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "edges",
+   "name": "Lines, not shadows",
+   "fact": "1px borders and no shadows",
+   "why": "Depth comes from lines, so the page stays flat like print.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "quiet",
+   "name": "Motion stays quiet",
+   "fact": "160 ms cubic-bezier(0.4, 0, 0.2, 1), fades only",
+   "why": "Motion only confirms a change; it never performs.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "capitals",
+   "name": "Small tracked capitals for navigation",
+   "fact": "Inter 12 px in capitals, tracking 0.12 em",
+   "why": "Spaced capitals read as labels, so they never compete with content.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": false
+  }
+ ],
+ "colors": [
+  {
+   "hex": "#f6f3ec",
+   "name": "near-white",
+   "jobs": [
+    "ground: the page itself"
+   ],
+   "area": 0.99,
+   "text": 0,
+   "oklch": [
+    0.965,
+    0.01,
+    87
+   ],
+   "status": "measured",
+   "var": "--ti-color-ground"
+  },
+  {
+   "hex": "#1b1a17",
+   "name": "near-black",
+   "jobs": [
+    "ink: most text",
+    "button fill"
+   ],
+   "area": 0.01,
+   "text": 0.6,
+   "oklch": [
+    0.218,
+    0.006,
+    92
+   ],
+   "status": "measured",
+   "var": "--ti-color-ink"
+  },
+  {
+   "hex": "#6e675c",
+   "name": "grey",
+   "jobs": [
+    "muted text: secondary lines and labels"
+   ],
+   "area": 0,
+   "text": 0.34,
+   "oklch": [
+    0.517,
+    0.019,
+    79
+   ],
+   "status": "measured",
+   "var": "--ti-color-muted"
+  },
+  {
+   "hex": "#2f5d50",
+   "name": "deep teal",
+   "jobs": [
+    "accent: coloured words, focus rings, the accent token"
+   ],
+   "area": 0,
+   "text": 0.06,
+   "oklch": [
+    0.441,
+    0.056,
+    173
+   ],
+   "status": "measured",
+   "var": "--ti-color-accent"
+  },
+  {
+   "hex": "#e2dccf",
+   "name": "light grey",
+   "jobs": [
+    "rules and borders"
+   ],
+   "area": 0,
+   "text": 0,
+   "oklch": [
+    0.896,
+    0.019,
+    86
+   ],
+   "status": "measured",
+   "var": "--ti-color-c-1"
+  }
+ ],
+ "type": [
+  {
+   "role": "display",
+   "from": "heading",
+   "family": "Canela Text",
+   "share": 0.139,
+   "weights": [
+    400
+   ],
+   "sizes": [
+    40.0,
+    64.0
+   ],
+   "tracking": -0.01,
+   "case": null,
+   "lineHeight": 1.1,
+   "substitute": "Newsreader",
+   "licence": "not known",
+   "generic": "serif",
+   "status": "measured",
+   "key": "display"
+  },
+  {
+   "role": "text",
+   "from": "body",
+   "family": "Inter",
+   "share": 0.833,
+   "weights": [
+    400
+   ],
+   "sizes": [
+    17.0
+   ],
+   "tracking": 0.0,
+   "case": null,
+   "lineHeight": 1.6,
+   "substitute": "Inter",
+   "licence": "open",
+   "generic": "sans",
+   "status": "measured",
+   "key": "text"
+  },
+  {
+   "role": "navigation",
+   "from": "nav",
+   "family": "Inter",
+   "share": 0.028,
+   "weights": [
+    500
+   ],
+   "sizes": [
+    12.0
+   ],
+   "tracking": 0.12,
+   "case": "uppercase",
+   "lineHeight": null,
+   "substitute": "Inter",
+   "licence": "open",
+   "generic": "sans",
+   "status": "measured",
+   "key": "nav"
+  }
+ ],
+ "components": [
+  {
+   "name": "button",
+   "kind": "button",
+   "rule": "#1b1a17 fill, #f6f3ec text, no border, 2 px corners, 34 px tall, 12 px side padding, Inter 14 px 500 (2 on the page)",
+   "values": {
+    "bg": "#1b1a17",
+    "text": "#f6f3ec",
+    "border": null,
+    "radius": 2,
+    "height": 34,
+    "padX": 12,
+    "family": "Inter",
+    "size": 14,
+    "weight": "500",
+    "case": null,
+    "tracking": 0,
+    "count": 2
+   },
+   "status": "measured"
+  },
+  {
+   "name": "navigation link",
+   "kind": "nav",
+   "rule": "#6e675c, Inter 12 px 500, in capitals, tracking 0.12 em (6 on the page)",
+   "values": {
+    "color": "#6e675c",
+    "family": "Inter",
+    "size": 12,
+    "weight": "500",
+    "case": "uppercase",
+    "tracking": 0.12,
+    "count": 6
+   },
+   "status": "measured"
+  },
+  {
+   "name": "edges",
+   "rule": "lines instead of shadows: 1px borders, no shadows anywhere",
+   "values": {
+    "borders": {
+     "1px": 14
+    }
+   },
+   "status": "measured"
+  }
+ ],
+ "motion": {
+  "feeling": {
+   "text": "Quiet: a change fades in about 160 ms and nothing travels. If it reads as an animation, it is too much.",
+   "status": "inferred"
+  },
+  "ui": {
+   "median": 160.0,
+   "durations": [
+    160.0
+   ],
+   "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+   "character": "eased",
+   "fadesOnly": true
+  },
+  "loops": null,
+  "rules": [
+   {
+    "rule": "Interface changes take 160 ms with cubic-bezier(0.4, 0, 0.2, 1) (eased): colour and opacity fades only; nothing moves in space",
+    "basis": "20 transition layer(s)",
+    "status": "measured"
+   },
+   {
+    "rule": "No bounce or overshoot in any curve",
+    "basis": "every easing measured stays inside its start and end",
+    "status": "measured"
+   }
+  ]
+ },
+ "voice": [
+  {
+   "rule": "Headlines: sentence case (6 of 6), about 5 words, 4 of 6 end with a period, no emoji",
+   "basis": "6 headlines counted; no text kept",
+   "status": "measured"
+  },
+  {
+   "rule": "Buttons and links: sentence case (12 of 12), about 2 words, never end with a period, no emoji",
+   "basis": "12 buttons and links counted; no text kept",
+   "status": "measured"
+  },
+  {
+   "rule": "Paragraphs: about 16 words a sentence, speaks to the reader as \"you\" in 1 of 9 paragraphs, contractions in 2, no exclamation marks",
+   "basis": "9 paragraphs counted; no text kept",
+   "status": "measured"
+  }
+ ],
+ "never": [
+  {
+   "rule": "Corners rounder than 2 px",
+   "basis": "controls 2 px, boxes not measured",
+   "status": "measured"
+  },
+  {
+   "rule": "Gradients",
+   "basis": "no gradient on any element",
+   "status": "measured"
+  },
+  {
+   "rule": "Soft drop shadows",
+   "basis": "no blurred shadow anywhere on the page",
+   "status": "measured"
+  },
+  {
+   "rule": "Pure white (#ffffff) or pure black (#000000)",
+   "basis": "the ground is #f6f3ec and the ink is #1b1a17",
+   "status": "measured"
+  },
+  {
+   "rule": "Headlines heavier than 400",
+   "basis": "Canela Text headlines are set at 400",
+   "status": "measured"
+  },
+  {
+   "rule": "Emoji in headlines, buttons or navigation",
+   "basis": "none in any measured headline, button or link",
+   "status": "measured"
+  },
+  {
+   "rule": "Exclamation marks",
+   "basis": "none in headlines, buttons, navigation or paragraphs",
+   "status": "measured"
+  },
+  {
+   "rule": "Bounce or overshoot",
+   "basis": "no measured curve passes its end value",
+   "status": "measured"
+  },
+  {
+   "rule": "Photos that fill the whole width",
+   "basis": "judgement from looking at the pages",
+   "status": "inferred"
+  }
+ ],
+ "unsure": [],
+ "measured": {
+  "radius": {
+   "control": {
+    "px": 2,
+    "count": 6,
+    "share": 1.0,
+    "confidence": "high",
+    "values": {
+     "2": 6
+    }
+   },
+   "ignored": {},
+   "basis": "controls (buttons, inputs) and containers (cards, dialogs, menus) apart; inline links, badges, decorative pills and images ignored",
+   "mostCommon": 2,
+   "roundnessDial": 19
+  },
+  "depth": {
+   "shadows": [],
+   "hint": "borders",
+   "levels": [],
+   "rings": 0,
+   "ignored": {},
+   "count": 14,
+   "confidence": "high",
+   "basis": "14 bordered box(es); white or transparent fades, glows, insets and text shadows ignored",
+   "borders": {
+    "1px": 14
+   }
+  },
+  "space": {
+   "unit": 8,
+   "shareDivisible": {
+    "8": 1.0,
+    "5": 0.0,
+    "4": 1.0
+   },
+   "steps": [
+    8,
+    16,
+    24,
+    32
+   ],
+   "count": 150,
+   "confidence": "high"
+  },
+  "air": 2.7,
+  "blankRows": 0.45,
+  "whitespace": 0.9,
+  "layout": {
+   "docHeight": 4200,
+   "maxTextWidth": 640
+  },
+  "surfaces": {
+   "pageBg": "#f6f3ec",
+   "areas": [
+    {
+     "hex": "#f6f3ec",
+     "share": 0.99,
+     "oklch": [
+      0.965,
+      0.01,
+      87
+     ],
+     "chromatic": false
+    },
+    {
+     "hex": "#1b1a17",
+     "share": 0.01,
+     "oklch": [
+      0.218,
+      0.006,
+      92
+     ],
+     "chromatic": false
+    }
+   ],
+   "text": [
+    {
+     "hex": "#1b1a17",
+     "share": 0.6,
+     "oklch": [
+      0.218,
+      0.006,
+      92
+     ],
+     "chromatic": false
+    },
+    {
+     "hex": "#6e675c",
+     "share": 0.34,
+     "oklch": [
+      0.517,
+      0.019,
+      79
+     ],
+     "chromatic": false
+    },
+    {
+     "hex": "#2f5d50",
+     "share": 0.06,
+     "oklch": [
+      0.441,
+      0.056,
+      173
+     ],
+     "chromatic": true
+    }
+   ],
+   "textShare": 0.05,
+   "chromaticShare": 0.003,
+   "chromaticBackground": 0,
+   "chromaticText": 0.003,
+   "worlds": [],
+   "order": [],
+   "colourIsPlace": false,
+   "gradients": 0,
+   "imagery": 0.02,
+   "whitespace": 0.9,
+   "blankRows": 0.45,
+   "air": 2.7,
+   "confidence": "medium",
+   "basis": "area of each background colour on a 16 px grid over the whole page (document order approximates paint order)"
+  }
+ },
+ "variables": {
+  "--ti-color-ground": "#f6f3ec",
+  "--ti-color-ink": "#1b1a17",
+  "--ti-color-muted": "#6e675c",
+  "--ti-color-accent": "#2f5d50",
+  "--ti-color-c-1": "#e2dccf",
+  "--ti-font-display": "\"Canela Text\", \"Newsreader\", ui-serif, Georgia, serif",
+  "--ti-size-display": "40px",
+  "--ti-size-display-max": "64px",
+  "--ti-weight-display": "400",
+  "--ti-tracking-display": "-0.01em",
+  "--ti-leading-display": "1.1",
+  "--ti-font-text": "\"Inter\", system-ui, sans-serif",
+  "--ti-size-text": "17px",
+  "--ti-weight-text": "400",
+  "--ti-tracking-text": "0em",
+  "--ti-leading-text": "1.6",
+  "--ti-font-nav": "\"Inter\", system-ui, sans-serif",
+  "--ti-size-nav": "12px",
+  "--ti-weight-nav": "500",
+  "--ti-tracking-nav": "0.12em",
+  "--ti-case-nav": "uppercase",
+  "--ti-radius-control": "2px",
+  "--ti-border-width": "1px",
+  "--ti-color-border": "#e2dccf",
+  "--ti-shadow": "none",
+  "--ti-shadow-card": "none",
+  "--ti-space-unit": "8px",
+  "--ti-block-gap": "2.7em",
+  "--ti-measure": "640px",
+  "--ti-duration-ui": "160ms",
+  "--ti-ease-ui": "cubic-bezier(0.4, 0, 0.2, 1)"
+ },
+ "dials": {
+  "roundness": 19,
+  "density": 18,
+  "depth": 8,
+  "colorfulness": 18,
+  "warmth": 94,
+  "energy": 10
+ },
+ "scale": {
+  "dials": {
+   "roundness": {
+    "value": 19,
+    "confidence": "high",
+    "basis": "most common control radius 2"
+   },
+   "density": {
+    "value": 18,
+    "confidence": "high",
+    "basis": "body 17px, blocks 2.7 type sizes apart, 45% of the height blank"
+   },
+   "depth": {
+    "value": 8,
+    "confidence": "high",
+    "basis": "borders"
+   },
+   "colorfulness": {
+    "value": 18,
+    "confidence": "high",
+    "basis": "top accent HCT chroma 25.2, 0.3% of the page in colour"
+   },
+   "warmth": {
+    "value": 94,
+    "confidence": "high",
+    "basis": "neutral tint chroma 0.019 at hue 79"
+   },
+   "energy": {
+    "value": 10,
+    "confidence": "medium",
+    "basis": "only colour and opacity fades, median 160ms"
+   }
+  },
+  "notes": [
+   "Type sizes are hand-tuned, not a modular ratio: Expression is left unread.",
+   "Brand presence is never inferred: it starts at 50 and is yours to decide."
+  ]
+ }
+}

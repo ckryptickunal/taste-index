@@ -1,0 +1,26 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tests (read_page.js, css_scan.py, dials.py, taste_index.py)
+        run: python3 tests/test_taste_index.py
+      - name: The example still builds and passes its check
+        run: |
+          cd examples/warm-paper
+          python3 ../../skills/taste-index/scripts/taste_index.py check warm-paper

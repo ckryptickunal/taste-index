@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "taste-index",
+  "displayName": "Taste Index",
+  "version": "0.1.0",
+  "description": "Measure a website or screenshot you love and write a Taste Index: colours, type, components, motion, voice and a place on eight dials, as a guide any agent follows. Keeps logos, names, imagery and copy out.",
+  "author": { "name": "ckryptickunal", "url": "https://github.com/ckryptickunal" },
+  "homepage": "https://github.com/ckryptickunal/taste-index",
+  "repository": "https://github.com/ckryptickunal/taste-index",
+  "license": "MIT",
+  "keywords": ["taste-index", "design", "design-tokens", "css", "ai-agents", "agent-skills", "design-md", "style-guide"]
+}

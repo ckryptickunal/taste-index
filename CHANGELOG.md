@@ -1,0 +1,10 @@
+# Changelog
+
+## Unreleased
+
+## 0.1.0 (2026-12-07)
+
+- **First release.** `read_page.js`, `css_scan.py`, `dials.py` and `taste_index.py` as one Agent Skill, with the eight-dial scale in `references/scale.json`, docs, a worked example and tests. Indexes live in `taste-indexes/<id>/` in your project.
+- **The scale is part of every index.** `TASTE-INDEX.md` and `specimen.html` show the look on all eight dials, with a confidence and the measurement behind each, and `compare` sets two looks side by side.
+- **`use` records the choice in the project.** It writes `taste-indexes/following.json`, rebuilds `taste.css` with the exact fonts or the free substitutes, and prints the line for AGENTS.md or CLAUDE.md.
+- **Depth is left unread when nothing about depth was measured.** Before, a scan with no shadow data read as "borders only".

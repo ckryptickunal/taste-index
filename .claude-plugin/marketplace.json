@@ -1,0 +1,14 @@
+{
+  "name": "taste-index",
+  "owner": { "name": "ckryptickunal", "url": "https://github.com/ckryptickunal" },
+  "description": "Taste Index: write down the look of a site you love so your AI builds in it.",
+  "plugins": [
+    {
+      "name": "taste-index",
+      "source": "./",
+      "description": "One skill, taste-index: measure a page or screenshot, place it on eight dials, and write TASTE-INDEX.md, taste.css and a live specimen.",
+      "category": "design",
+      "tags": ["taste-index", "design", "css", "style-guide"]
+    }
+  ]
+}
