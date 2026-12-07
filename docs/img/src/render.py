@@ -26,10 +26,10 @@ SCALE = json.loads((ROOT / "skills/taste-index/references/scale.json").read_text
 NAMES = {"brandPresence": "brand", "colorfulness": "colour"}
 FONTS = [("hanken", "Hanken+Grotesk:wght@300..700"), ("sourcecodepro", "Source+Code+Pro:wght@400;500"),
          ("newsreader", "Newsreader:ital,wght@0,400;1,400")]
-MARK = ('<svg viewBox="0 0 26 26" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round">'
-        '<path d="M4 3v20M10 3v20M16 3v20M22 3v20" opacity=".28"/></g>'
-        '<g fill="currentColor"><circle cx="4" cy="17" r="3.2"/><circle cx="10" cy="8" r="3.2"/><circle cx="16" cy="14" r="3.2"/></g>'
-        '<circle cx="22" cy="6" r="3.2" fill="#2338ff"/></svg>')
+MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true">'  # the swatch fan: three paint chips, a look is its colours
+        '<g transform="rotate(-24 16 28.5)"><rect x="11" y="4" width="10" height="24" rx="3" fill="#222428"/></g>'
+        '<g transform="rotate(24 16 28.5)"><rect x="11" y="4" width="10" height="24" rx="3" fill="#9aa8ff"/></g>'
+        '<rect x="11" y="4" width="10" height="24" rx="3" fill="#2338ff"/><circle cx="16" cy="23.5" r="1.9" fill="#fcfdff"/></svg>')
 # (output, template, width, scale, mode)
 JOBS = [("banner.png", "banner.html", 1012, 2, ""), ("scale.png", "scale.html", 1012, 2, ""),
         ("social-preview.png", "banner.html", 1012, 1280 / 1012, "full")]

@@ -46,7 +46,7 @@ html.full #canvas { border-radius: 0; box-shadow: none; }
 
 /* the mark: four dials, the last thumb in cobalt */
 .lockup { display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
-.lockup svg { width: 26px; height: 26px; flex: none; }
+.lockup svg { width: 30px; height: 30px; flex: none; }
 
 /* a dial: a track and a thumb at its value */
 .dial { display: grid; grid-template-columns: 92px 1fr 26px; align-items: center; gap: 12px; height: 26px; }
