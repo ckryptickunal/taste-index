@@ -1,0 +1,61 @@
+/* Taste Index: retro-os. Every value is a variable; the classes below use only these variables.
+   This index keeps the reference's exact measured values, colours and font names, as first presented. Using them, changing them or replacing them is your call and your responsibility, including any rights in what you keep. Logos, brand names, imagery and written copy are never part of it, and font files are never downloaded or shipped: a font is named, with a free substitute. */
+:root {
+  --ti-color-world: #f386a1;
+  --ti-color-ink: #1e1e1e;
+  --ti-color-ground: #fefefe;
+  --ti-color-world-2: #03aa5c;
+  --ti-color-muted: #3d3d3d;
+  --ti-color-c-1: #c4c4c4;
+  --ti-color-accent: var(--ti-color-world);
+  --ti-font-display: "Die Grotesk C", "Inter Tight", system-ui, sans-serif;
+  --ti-size-display: 150px;
+  --ti-weight-display: 500;
+  --ti-tracking-display: 0em;
+  --ti-leading-display: 0.8;
+  --ti-case-display: capitalize;
+  --ti-font-text: "Die Grotesk C", "Inter", system-ui, sans-serif;
+  --ti-size-text: 22px;
+  --ti-weight-text: 400;
+  --ti-tracking-text: 0em;
+  --ti-leading-text: 1.2;
+  --ti-font-machine: "JetBrains Mono", ui-monospace, monospace;
+  --ti-size-machine: 12px;
+  --ti-weight-machine: 300;
+  --ti-tracking-machine: 0em;
+  --ti-radius-control: 0px;
+  --ti-radius-container: 0px;
+  --ti-border-width: 1px;
+  --ti-color-border: #1e1e1e;
+  --ti-shadow: none;
+  --ti-shadow-card: none;
+  --ti-frame-band: 3px;
+  --ti-window-bar-height: 20px;
+  --ti-block-gap: 0.63em;
+  --ti-measure: 600px;
+  --ti-duration-ui: 500ms;
+  --ti-ease-ui: cubic-bezier(0.12, 0.23, 0.5, 1);
+  --ti-duration-loop: 2000ms;
+  --ti-ease-loop: linear;
+}
+.ti { background: var(--ti-color-ground); color: var(--ti-color-ink); font-family: var(--ti-font-text); font-size: var(--ti-size-text, 16px); line-height: var(--ti-leading-text, 1.5); letter-spacing: var(--ti-tracking-text, 0); }
+.ti-display { font-family: var(--ti-font-display); font-size: var(--ti-size-display, 48px); font-weight: var(--ti-weight-display, 600); letter-spacing: var(--ti-tracking-display, 0); line-height: var(--ti-leading-display, 1.05); text-transform: var(--ti-case-display, none); margin: 0; }
+.ti-button { font: inherit; font-family: var(--ti-font-text); display: inline-flex; align-items: center; min-height: 24px; height: 36px; padding: 0 12px; border-radius: var(--ti-radius-control, 0px); background: #f386a1; color: #111111; border: 0; font-size: 16px; font-weight: 500; text-transform: none; letter-spacing: 0em; cursor: pointer; transition: background-color var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease), color var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease), border-color var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease), opacity var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease); }
+.ti-button:hover { opacity: .82; }
+.ti-button:focus-visible, .ti-link:focus-visible { outline: 2px solid var(--ti-color-accent, currentColor); outline-offset: 2px; }
+.ti-link { color: var(--ti-color-accent, currentColor); text-decoration: underline; text-underline-offset: .2em; transition: color var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease), opacity var(--ti-duration-ui, 0ms) var(--ti-ease-ui, ease); }
+.ti-link:hover { opacity: .7; }
+.ti-chip { display: inline-block; background: var(--ti-color-ink, #111); color: var(--ti-color-ground); font-family: var(--ti-font-text); font-size: 12px; padding: 2px 6px; border-radius: var(--ti-radius-control, 0px); text-transform: none; letter-spacing: 0em; }
+.ti-nav { font-family: var(--ti-font-text); font-size: 14px; font-weight: 400; text-transform: none; letter-spacing: 0em; color: var(--ti-color-ink); text-decoration: none; }
+.ti-card { background: var(--ti-color-ground); border: var(--ti-border-width, 0px) solid var(--ti-color-border, var(--ti-color-ink)); border-radius: var(--ti-radius-container, var(--ti-radius-control, 0px)); box-shadow: var(--ti-shadow-card, none); padding: 16px; }
+.ti-window { border: var(--ti-border-width, 0px) solid var(--ti-color-border, var(--ti-color-ink)); border-radius: var(--ti-radius-container, 0); background: #c4c4c4; box-shadow: var(--ti-shadow-card, none); overflow: hidden; }
+.ti-window__bar { background: #1e1e1e; color: var(--ti-color-ground); height: var(--ti-window-bar-height, 24px); display: flex; align-items: center; padding: 0 8px; font-family: var(--ti-font-machine); font-size: 13px; }
+.ti-window__body { margin: 0 var(--ti-frame-band, 0) var(--ti-frame-band, 0); background: var(--ti-color-ground); border: var(--ti-border-width, 0px) solid var(--ti-color-border, var(--ti-color-ink)); border-top: 0; padding: 12px; }
+.ti-mono { font-family: var(--ti-font-machine); }
+@keyframes ti-loop { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .15; } }
+.ti-loop { animation: ti-loop var(--ti-duration-loop, 2000ms) var(--ti-ease-loop, linear) infinite; }
+@media (prefers-reduced-motion: reduce) { .ti-loop { animation: none; } .ti * { transition-duration: 0ms !important; } }
+.ti-world-1 { background: var(--ti-color-world); color: var(--ti-color-ink); }
+.ti-world-2 { background: var(--ti-color-ink); color: #ffffff; }
+.ti-world-3 { background: var(--ti-color-ground); color: var(--ti-color-ink); }
+.ti-world-4 { background: var(--ti-color-world-2); color: var(--ti-color-ink); }

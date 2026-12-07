@@ -31,3 +31,7 @@ Attach the `scan.json` (or the `page.json` from `read_page.js`) and say which va
 ## Changing the scale
 
 The dials live in `skills/taste-index/references/scale.json` and are read by `scripts/dials.py`. A change to an anchor moves every index that uses it, so say in the pull request which sites you measured before and after, and what moved.
+
+## README images
+
+The images in `docs/img/` are HTML pages in `docs/img/src/`, drawn with the same values as the examples. Edit the HTML, then run `python3 docs/img/src/render.py` (it needs Node and Playwright, and fetches the fonts once into a git-ignored cache).

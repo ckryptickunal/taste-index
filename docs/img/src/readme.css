@@ -1,0 +1,61 @@
+/* Shared styles for the README images (docs/img/src/*.html), inlined by render.py.
+   OpenDesigner's visual language: cobalt on cool white, ink #222428 (never pure black), Hanken Grotesk with light
+   titles, Source Code Pro only for values and labels, continuous corners on one radius scale, borders over shadows.
+   Newsreader draws the example page. Fonts (SIL OFL) are fetched once into .cache by render.py. */
+@font-face { font-family: "Hanken Grotesk"; font-weight: 300 700; src: url("{{CACHE}}/hanken-300-700.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-weight: 400; src: url("{{CACHE}}/sourcecodepro-400.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-weight: 500; src: url("{{CACHE}}/sourcecodepro-500.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; src: url("{{CACHE}}/newsreader-400.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: italic; src: url("{{CACHE}}/newsreader-400-italic.woff2") format("woff2"); }
+
+:root {
+  --surface: #fcfdff; --surface-raised: #ffffff; --surface-sunken: #f2f4f9;
+  --line: #cdd2dc; --line-soft: #e3e6ee; --line-strong: #808793;
+  --ink: #222428; --ink-muted: #515762;
+  --accent: #2338ff; --accent-text: #1c31ce; --accent-soft: #e3ecff; --accent-deep: #192e75; --on-accent: #ffffff;
+  --r-detail: 8px; --r-control: 12px; --r-card: 20px; --r-panel: 32px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body { font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-kerning: normal; }
+.mono, .kicker, .num { font-family: "Source Code Pro", ui-monospace, monospace; }
+.num { font-variant-numeric: tabular-nums; }
+.kicker { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-muted); }
+
+/* one rounded sheet, so the image sits cleanly on GitHub's light and dark pages */
+#canvas { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-panel); background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft); }
+html.full #canvas { border-radius: 0; box-shadow: none; }
+
+/* a cobalt stage with film grain */
+.stage { position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; background: var(--accent); }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: overlay; background-image: var(--grain); }
+.stage > * { position: relative; z-index: 2; }
+
+.card { background: var(--surface-raised); border-radius: var(--r-card); overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(205 210 220 / .7), 0 1px 2px rgb(10 14 40 / .10), 0 28px 56px -28px rgb(10 14 40 / .55); }
+.card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 40px; padding: 0 16px;
+  border-bottom: 1px solid var(--line-soft); background: var(--surface); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px;
+  font: 500 11px/16px "Source Code Pro", ui-monospace, monospace; background: var(--surface-sunken); color: var(--ink-muted); white-space: nowrap; }
+.chip.accent { background: var(--accent-soft); color: var(--accent-text); }
+.call { position: absolute; z-index: 3; display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; background: var(--surface-raised);
+  font: 500 11px/16px "Source Code Pro", ui-monospace, monospace; letter-spacing: .02em; color: var(--accent-text); white-space: nowrap; box-shadow: 0 1px 2px rgb(10 14 40 / .18); }
+.call b { font-weight: 500; color: var(--ink); margin-left: 5px; }
+
+/* the mark: four dials, the last thumb in cobalt */
+.lockup { display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+.lockup svg { width: 26px; height: 26px; flex: none; }
+
+/* a dial: a track and a thumb at its value */
+.dial { display: grid; grid-template-columns: 92px 1fr 26px; align-items: center; gap: 12px; height: 26px; }
+.dial .name { font-size: 13px; line-height: 16px; color: var(--ink); letter-spacing: -0.006em; }
+.dial .v { font: 500 12px/16px "Source Code Pro", ui-monospace, monospace; color: var(--ink-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 4px; border-radius: 2px; background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-soft); }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--accent-soft); }
+.track .t { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface-raised), 0 1px 3px rgb(10 14 40 / .3); }
+.track .t.b { background: var(--surface-raised); box-shadow: inset 0 0 0 2px var(--ink), 0 0 0 2px var(--surface-raised); }
+
+@supports (corner-shape: squircle) { #canvas, .stage, .card { corner-shape: squircle; } }

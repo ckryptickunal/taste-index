@@ -1,0 +1,501 @@
+{
+ "method": "computed",
+ "source": "https://retro-desk.example/",
+ "files": null,
+ "elements": 400,
+ "color": {
+  "accents": [
+   {
+    "hex": "#f386a1",
+    "count": 12,
+    "oklch": [
+     0.746,
+     0.135,
+     5
+    ],
+    "sources": {
+     "button": 2,
+     "area": 10
+    },
+    "score": 2.16
+   },
+   {
+    "hex": "#03aa5c",
+    "count": 8,
+    "oklch": [
+     0.647,
+     0.165,
+     153
+    ],
+    "sources": {
+     "area": 8
+    },
+    "score": 1.32
+   }
+  ],
+  "neutrals": [],
+  "confidence": "high",
+  "count": 12,
+  "basis": "on area, button; ranked by count x chroma",
+  "borders": {
+   "#1e1e1e": 60
+  },
+  "note": "the accent hex is the reference's identity, a measurement only: carry its role and chroma level, never the hue as the person's primary",
+  "accentChroma": 0.135,
+  "chromaticShare": 0.66
+ },
+ "type": {
+  "body": {
+   "px": 22.0,
+   "share": 1.0,
+   "count": 2100,
+   "confidence": "high",
+   "basis": "100% of the running text by characters"
+  },
+  "largestHeading": {
+   "px": 150.0,
+   "count": 1
+  },
+  "headingRatio": {
+   "value": 6.82,
+   "confidence": "medium",
+   "basis": "largest heading / body size; one page can mislead"
+  },
+  "scale": null,
+  "families": [],
+  "minorFaces": [],
+  "systemFaces": [],
+  "weights": [],
+  "roles": {
+   "heading": {
+    "family": "Die Grotesk C",
+    "families": {
+     "Die Grotesk C": 260
+    },
+    "faces": {
+     "Die Grotesk C": {
+      "sizes": [
+       150.0,
+       64.0
+      ],
+      "weights": [
+       "500"
+      ]
+     }
+    },
+    "share": 0.082,
+    "weights": [
+     "500"
+    ],
+    "sizes": [
+     150.0,
+     64.0
+    ],
+    "tracking": 0.0,
+    "case": "capitalize",
+    "lineHeight": 0.8
+   },
+   "body": {
+    "family": "Die Grotesk C",
+    "families": {
+     "Die Grotesk C": 2100
+    },
+    "faces": {},
+    "share": 0.665,
+    "weights": [
+     "400"
+    ],
+    "sizes": [
+     22.0
+    ],
+    "tracking": 0.0,
+    "case": null,
+    "lineHeight": 1.2
+   },
+   "noise": {
+    "family": "JetBrains Mono",
+    "families": {
+     "JetBrains Mono": 800
+    },
+    "faces": {},
+    "share": 0.253,
+    "weights": [
+     "300"
+    ],
+    "sizes": [
+     12.0
+    ],
+    "tracking": 0.0,
+    "case": null,
+    "lineHeight": null
+   }
+  },
+  "voices": [
+   {
+    "family": "Die Grotesk C",
+    "share": 0.747,
+    "roles": [
+     "body",
+     "heading"
+    ],
+    "system": false
+   },
+   {
+    "family": "JetBrains Mono",
+    "share": 0.253,
+    "roles": [
+     "noise"
+    ],
+    "system": false
+   }
+  ]
+ },
+ "bodySize": 22.0,
+ "space": null,
+ "radius": {
+  "control": {
+   "px": 0,
+   "count": 6,
+   "share": 1.0,
+   "confidence": "high",
+   "values": {
+    "0": 6
+   }
+  },
+  "container": {
+   "px": 0,
+   "count": 4,
+   "share": 1.0,
+   "confidence": "medium",
+   "values": {
+    "0": 4
+   }
+  },
+  "ignored": {},
+  "basis": "controls (buttons, inputs) and containers (cards, dialogs, menus) apart; inline links, badges, decorative pills and images ignored",
+  "mostCommon": 0,
+  "roundnessDial": 6
+ },
+ "depth": {
+  "shadows": [],
+  "hint": "borders",
+  "levels": [],
+  "rings": 0,
+  "ignored": {},
+  "count": 60,
+  "confidence": "high",
+  "basis": "60 bordered box(es); white or transparent fades, glows, insets and text shadows ignored",
+  "borders": {
+   "1px drawn": 60
+  },
+  "frames": [
+   {
+    "band": "3px",
+    "color": "#c4c4c4",
+    "count": 5
+   }
+  ],
+  "windows": [
+   {
+    "bar": "#1e1e1e",
+    "barHeight": 20,
+    "body": "#c4c4c4",
+    "border": "1px #1e1e1e",
+    "radius": 0,
+    "count": 8
+   }
+  ],
+  "windowCount": 8
+ },
+ "motion": {
+  "durations": [
+   500.0
+  ],
+  "median": 500.0,
+  "durationMultiplier": 1.82,
+  "easings": [
+   "cubic-bezier(0.12, 0.23, 0.5, 1)"
+  ],
+  "overshoot": false,
+  "count": 7,
+  "character": "eased",
+  "confidence": "low",
+  "note": "CSS transitions and Web Animations only; canvas drawing and states that need interaction are not visible",
+  "moves": 0,
+  "fades": 7,
+  "fadesOnly": true,
+  "loops": {
+   "count": 10,
+   "durations": [
+    2000.0
+   ],
+   "easings": [
+    "linear"
+   ],
+   "character": "linear",
+   "basis": "animations that repeat forever (or run 2 s or longer, more than once): ambient motion, not UI timing"
+  }
+ },
+ "surfaces": {
+  "pageBg": "#fefefe",
+  "areas": [
+   {
+    "hex": "#f386a1",
+    "share": 0.58,
+    "oklch": [
+     0.746,
+     0.135,
+     5
+    ],
+    "chromatic": true
+   },
+   {
+    "hex": "#1e1e1e",
+    "share": 0.19,
+    "oklch": [
+     0.235,
+     0.0,
+     90
+    ],
+    "chromatic": false
+   },
+   {
+    "hex": "#fefefe",
+    "share": 0.13,
+    "oklch": [
+     0.997,
+     0.0,
+     90
+    ],
+    "chromatic": false
+   },
+   {
+    "hex": "#03aa5c",
+    "share": 0.08,
+    "oklch": [
+     0.647,
+     0.165,
+     153
+    ],
+    "chromatic": true
+   }
+  ],
+  "text": [
+   {
+    "hex": "#1e1e1e",
+    "share": 0.7,
+    "oklch": [
+     0.235,
+     0.0,
+     90
+    ],
+    "chromatic": false
+   },
+   {
+    "hex": "#3d3d3d",
+    "share": 0.3,
+    "oklch": [
+     0.36,
+     0.0,
+     90
+    ],
+    "chromatic": false
+   }
+  ],
+  "textShare": 0.05,
+  "chromaticShare": 0.66,
+  "chromaticBackground": 0.66,
+  "chromaticText": 0.0,
+  "worlds": [
+   {
+    "hex": "#f386a1",
+    "share": 0.545,
+    "oklch": [
+     0.746,
+     0.135,
+     5
+    ],
+    "chromatic": true,
+    "sections": 1
+   },
+   {
+    "hex": "#1e1e1e",
+    "share": 0.182,
+    "oklch": [
+     0.235,
+     0.0,
+     90
+    ],
+    "chromatic": false,
+    "sections": 1
+   },
+   {
+    "hex": "#03aa5c",
+    "share": 0.082,
+    "oklch": [
+     0.647,
+     0.165,
+     153
+    ],
+    "chromatic": true,
+    "sections": 1
+   }
+  ],
+  "order": [
+   "#f386a1",
+   "#03aa5c",
+   "#1e1e1e"
+  ],
+  "colourIsPlace": true,
+  "gradients": 0,
+  "imagery": null,
+  "whitespace": 0.8,
+  "blankRows": 0.17,
+  "air": 0.63,
+  "confidence": "medium",
+  "basis": "area of each background colour on a 16 px grid over the whole page (document order approximates paint order)"
+ },
+ "whitespace": 0.8,
+ "blankRows": 0.17,
+ "air": 0.63,
+ "components": {
+  "button": [
+   {
+    "bg": "#f386a1",
+    "text": "#111111",
+    "border": null,
+    "radius": 0,
+    "height": 36,
+    "padX": 12,
+    "family": "Die Grotesk C Medium",
+    "size": 16,
+    "weight": "500",
+    "case": null,
+    "tracking": 0,
+    "count": 2
+   }
+  ]
+ },
+ "voice": {
+  "heading": {
+   "n": 11,
+   "words": 4.4,
+   "case": {
+    "title": 8,
+    "sentence": 3
+   },
+   "period": 2,
+   "exclaim": 0,
+   "question": 0,
+   "digits": 3,
+   "emoji": 0
+  },
+  "button": {
+   "n": 25,
+   "words": 3.1,
+   "case": {
+    "title": 15
+   },
+   "period": 0,
+   "exclaim": 0,
+   "question": 0,
+   "digits": 0,
+   "emoji": 0
+  },
+  "prose": {
+   "paragraphs": 14,
+   "wordsPerSentence": 12.6,
+   "you": 3,
+   "contractions": 3,
+   "exclaim": 0,
+   "emoji": 1
+  }
+ },
+ "layout": {
+  "docHeight": 11000,
+  "maxTextWidth": 600
+ },
+ "summary": {
+  "bodySize": {
+   "value": 22.0,
+   "confidence": "high",
+   "count": 2100,
+   "basis": "100% of the running text by characters"
+  },
+  "headingRatio": {
+   "value": 6.82,
+   "confidence": "medium",
+   "count": 1,
+   "basis": "largest heading 150 px / body; one page can mislead"
+  },
+  "accent": {
+   "value": {
+    "chroma": 0.135,
+    "usedOn": [
+     "area",
+     "button"
+    ]
+   },
+   "confidence": "high",
+   "count": 12,
+   "basis": "on area, button; ranked by count x chroma; the hue is identity and is not carried"
+  },
+  "radiusControl": {
+   "value": 0,
+   "confidence": "high",
+   "count": 6,
+   "basis": "controls (buttons, inputs) and containers (cards, dialogs, menus) apart; inline links, badges, decorative pills and images ignored"
+  },
+  "radiusContainer": {
+   "value": 0,
+   "confidence": "medium",
+   "count": 4,
+   "basis": "controls (buttons, inputs) and containers (cards, dialogs, menus) apart; inline links, badges, decorative pills and images ignored"
+  },
+  "depth": {
+   "value": "borders",
+   "confidence": "high",
+   "count": 60,
+   "basis": "60 bordered box(es); white or transparent fades, glows, insets and text shadows ignored"
+  },
+  "motionMedianMs": {
+   "value": 500.0,
+   "confidence": "low",
+   "count": 7,
+   "basis": "CSS transitions and Web Animations only; canvas drawing and states that need interaction are not visible"
+  },
+  "whitespace": {
+   "value": 0.8,
+   "confidence": "medium",
+   "count": null,
+   "basis": "share of the page with no text, control or card-sized box (media is imagery)"
+  },
+  "air": {
+   "value": 0.63,
+   "confidence": "medium",
+   "count": null,
+   "basis": "median gap to the next block of text below, in multiples of its type size"
+  },
+  "colorShare": {
+   "value": 0.66,
+   "confidence": "medium",
+   "count": null,
+   "basis": "share of the page painted in a chromatic colour (backgrounds plus coloured text)"
+  },
+  "loops": {
+   "value": 10,
+   "confidence": "medium",
+   "count": 10,
+   "basis": "animations that repeat forever (or run 2 s or longer, more than once): ambient motion, not UI timing"
+  }
+ },
+ "identity": {
+  "rule": "measurements of the reference's identity, never values to adopt: carry role, chroma level, structure and rhythm; ask for the person's own brand color and typeface",
+  "accentHue": "#f386a1",
+  "typefaces": []
+ },
+ "neverInferred": [
+  "brandPresence (always ask)",
+  "intent, audience, principles"
+ ]
+}

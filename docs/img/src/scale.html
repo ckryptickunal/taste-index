@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- The scale for the README (1012 px wide, rendered at 2x): two looks side by side on the eight dials, with the gap between
+     them. Values from examples/warm-paper and examples/retro-os. -->
+<style>
+{{CSS}}
+#canvas { width: 1012px; padding: 28px; display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
+.looks { display: grid; gap: 16px; grid-template-rows: 1fr 1fr; }
+.look { display: flex; flex-direction: column; }
+.type { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line-soft); display: grid; grid-template-columns: 40px 1fr; gap: 4px 8px; font-size: 13px; line-height: 18px; }
+.type .kicker { line-height: 18px; }
+.type span:not(.kicker) { color: var(--ink); } .type em { font-style: normal; color: var(--ink-muted); }
+.look p { margin-bottom: 12px; }
+.look .sw { margin-bottom: 14px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.dot.b { background: var(--surface-raised); box-shadow: inset 0 0 0 2px var(--ink); }
+.look { border-radius: var(--r-card); background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-soft); padding: 16px; }
+.look h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.look h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.look h3 i.b { background: var(--surface-raised); box-shadow: inset 0 0 0 2px var(--ink); }
+.look p { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--ink-muted); letter-spacing: -0.006em; }
+.sw { display: flex; margin-top: 12px; height: 20px; border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line-soft); }
+.sw i { display: block; height: 100%; }
+.cmp { border-radius: var(--r-card); background: var(--surface-raised); box-shadow: 0 0 0 1px var(--line-soft); padding: 18px 22px 14px; }
+.head { display: grid; grid-template-columns: 92px 76px 1fr 72px 26px 26px; gap: 12px; align-items: end; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.head .kicker:nth-last-child(-n+2) { text-align: right; }
+.row { display: grid; grid-template-columns: 92px 76px 1fr 72px 26px 26px; gap: 12px; align-items: center; height: 42px; border-bottom: 1px solid var(--line-soft); }
+.row:last-child { border-bottom: 0; }
+.row .name { font-size: 14px; color: var(--ink); letter-spacing: -0.008em; }
+.row .end { font-size: 12px; color: var(--ink-muted); }
+.row .end.r { text-align: right; }
+.row .v { font: 500 12px/16px "Source Code Pro", ui-monospace, monospace; color: var(--ink-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.row .v.a { color: var(--accent-text); }
+.row .track .gap { position: absolute; top: -1px; bottom: -1px; background: var(--accent-soft); border-radius: 3px; }
+.row.off .name, .row.off .end { color: var(--line-strong); }
+.note { margin-top: 10px; font-size: 12.5px; line-height: 18px; color: var(--ink-muted); }
+</style></head>
+<body><div id="canvas">
+  <div class="looks">
+    <div class="look"><h3><i></i>warm-paper</h3><p>A studio's notebook: dark ink on cream paper, one green pencil mark per page.</p>
+      <div class="sw"><i style="flex:5;background:#f6f3ec"></i><i style="flex:3;background:#e2dccf"></i><i style="flex:3;background:#6e675c"></i><i style="flex:4;background:#1b1a17"></i><i style="flex:2;background:#2f5d50"></i></div>
+      <div class="type"><span class="kicker">Type</span><span>Canela Text, Inter</span><span class="kicker">Free</span><span><em>Newsreader, Inter</em></span></div></div>
+    <div class="look"><h3><i class="b"></i>retro-os</h3><p>An early-80s desktop pinned to flat pink paper, every box a window.</p>
+      <div class="sw"><i style="flex:5;background:#f386a1"></i><i style="flex:3;background:#1e1e1e"></i><i style="flex:2;background:#c4c4c4"></i><i style="flex:2;background:#fefefe"></i><i style="flex:2;background:#03aa5c"></i></div>
+      <div class="type"><span class="kicker">Type</span><span>Die Grotesk C, JetBrains Mono</span><span class="kicker">Free</span><span><em>Inter Tight, JetBrains Mono</em></span></div></div>
+  </div>
+  <div class="cmp">
+    <div class="head"><span class="kicker">Dial</span><span class="kicker">0</span><span></span><span class="kicker" style="text-align:right">100</span><span style="text-align:right"><i class="dot"></i></span><span style="text-align:right"><i class="dot b"></i></span></div>
+    {{COMPARE:warm-paper,retro-os}}
+    <p class="note">A dash means the page gave that dial nothing to read. Brand presence is never read: it’s yours to set.</p>
+  </div>
+</div></body></html>

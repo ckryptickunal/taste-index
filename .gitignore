@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 .venv/
 /taste-indexes/
+docs/img/src/.cache/
+docs/img/src/.build/

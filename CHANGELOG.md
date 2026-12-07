@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **New README images** (2026-12-07). The banner compares two looks on the eight dials, and a second figure shows the comparison dial by dial. They are HTML in `docs/img/src/`, redrawn with `python3 docs/img/src/render.py`.
+- **A second example, `retro-os`** (2026-12-07). A pink retro desktop look with windows and loops, so `compare` has something to compare with out of the box.
+
 ## 0.1.0 (2026-12-07)
 
 - **First release.** `read_page.js`, `css_scan.py`, `dials.py` and `taste_index.py` as one Agent Skill, with the eight-dial scale in `references/scale.json`, docs, a worked example and tests. Indexes live in `taste-indexes/<id>/` in your project.

@@ -2,9 +2,7 @@
 
 Point your AI at a website you love and it can build in that look. This repo measures the page, writes the look down as a Taste Index, and places it on eight dials from 0 to 100, so your agent reads the rules before it builds anything new.
 
-![The scale and colour sections of an example Taste Index](docs/img/specimen-scale.png)
-
-*From [`examples/warm-paper`](examples/warm-paper/), measured from an invented site: eight dials, then every colour with its job and the share of the page it covers.*
+![Two looks, a warm paper site and a pink retro desktop site, placed side by side on the eight dials](docs/img/banner.png)
 
 ## What you get
 
@@ -30,7 +28,11 @@ For each look, a folder `taste-indexes/<name>/` in your project:
 | Expression | productive | expressive | the type scale's ratio |
 | Brand presence | native | brand-led | never read: that one is yours |
 
-Two looks can then be compared by number: `taste_index.py compare warm-paper retro-os`. [`docs/SCALE.md`](docs/SCALE.md) has the anchors behind every dial.
+Two looks can then be compared by number: `taste_index.py compare warm-paper retro-os`.
+
+![The warm-paper and retro-os examples compared dial by dial, with the biggest gaps marked](docs/img/scale.png)
+
+[`docs/SCALE.md`](docs/SCALE.md) has the anchors behind every dial.
 
 ## Use it with an AI agent
 
@@ -98,8 +100,9 @@ skills/taste-index/
   scripts/dials.py         places a measurement on the eight dials
   scripts/taste_index.py   drafts, edits, builds, checks, compares and follows indexes
   references/scale.json    the eight dials and their maps
-docs/                      FORMAT.md, SCALE.md
-examples/warm-paper/       a scan and the index built from it
+docs/                      FORMAT.md, SCALE.md, and img/src/ (the README images as HTML; render.py redraws them)
+examples/warm-paper/       a scan and the index built from it (an invented site)
+examples/retro-os/         a second look to compare with
 tests/                     python3 tests/test_taste_index.py (the read_page.js tests need Node)
 ```
 

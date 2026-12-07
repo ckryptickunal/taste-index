@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- README banner, variant B (1012 x 506, rendered at 2x): two looks, each a small page, then both on the same eight dials.
+     Values from examples/warm-paper and examples/retro-os (both invented sites). -->
+<style>
+{{CSS}}
+#canvas { width: 1012px; height: 506px; }
+.lockup { position: absolute; left: 56px; top: 52px; }
+h1 { position: absolute; left: 56px; top: 150px; width: 420px; font-size: 41px; line-height: 48px; font-weight: 300; letter-spacing: -0.005em; }
+h1 b { display: block; font-weight: 650; letter-spacing: -0.012em; }
+.sub { position: absolute; left: 56px; top: 270px; width: 380px; font-size: 18px; line-height: 27px; color: var(--ink-muted); letter-spacing: -0.016em; }
+.foot { position: absolute; left: 56px; bottom: 50px; display: flex; align-items: center; gap: 10px; }
+.foot .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+
+.panel { position: absolute; right: 12px; top: 12px; bottom: 12px; width: 484px; border-radius: 24px; background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--line-soft); padding: 24px; display: grid; grid-template-rows: auto 1fr; gap: 16px; }
+.looks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.look { position: relative; height: 136px; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 12px 24px -16px rgb(10 14 40 / .4); }
+.look .tag { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 6px;
+  background: var(--surface-raised); font: 500 11px/16px "Source Code Pro", ui-monospace, monospace; color: var(--ink); box-shadow: 0 1px 2px rgb(10 14 40 / .18); }
+.look .tag i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.look .tag i.b { background: var(--surface-raised); box-shadow: inset 0 0 0 2px var(--ink); }
+/* warm-paper */
+.wp { background: #f6f3ec; padding: 14px; }
+.wp p { font: 400 21px/23px "Newsreader", Georgia, serif; color: #1b1a17; letter-spacing: -0.01em; }
+.wp p em { color: #2f5d50; }
+.wp .ln { margin-top: 7px; height: 3px; width: 70%; border-radius: 2px; background: #6e675c; opacity: .35; }
+/* retro-os */
+.ro { background: #f386a1; }
+.ro .win { position: absolute; border: 1px solid #1e1e1e; background: #c4c4c4; }
+.ro .win b { display: block; height: 11px; background: #1e1e1e; }
+.ro .win s { display: block; position: absolute; inset: 14px 3px 3px; background: #fefefe; }
+.ro .band { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: #03aa5c; }
+
+.cmp { background: var(--surface-raised); border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--line-soft); padding: 10px 16px; display: grid; align-content: center; }
+.row { display: grid; grid-template-columns: 84px 1fr 22px 22px; gap: 10px; align-items: center; height: 32px; }
+.row .name { font-size: 12.5px; color: var(--ink); }
+.row.off .name { color: var(--line-strong); }
+.row .end { display: none; }
+.row .v { font: 500 11px/16px "Source Code Pro", ui-monospace, monospace; color: var(--ink-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.row .v.a { color: var(--accent-text); }
+.row .track .gap { position: absolute; top: -1px; bottom: -1px; background: var(--accent-soft); border-radius: 3px; }
+</style></head>
+<body><div id="canvas">
+  <div class="lockup">{{MARK}}<span>Taste Index</span></div>
+  <h1>Give your AI<b>the look you love.</b></h1>
+  <p class="sub">Measure a site, place it on eight dials, and write the rules your AI reads before it builds.</p>
+  <div class="foot kicker"><span>Free</span><i class="dot"></i><span>Open source</span><i class="dot"></i><span>MIT</span></div>
+
+  <div class="panel">
+    <div class="looks">
+      <div class="look wp"><p>Quiet tools for <em>careful</em> work</p><div class="ln"></div><div class="ln" style="width:52%"></div><span class="tag"><i></i>warm-paper</span></div>
+      <div class="look ro">
+        <div class="win" style="left:14px;top:12px;width:92px;height:62px"><b></b><s></s></div>
+        <div class="win" style="left:88px;top:34px;width:104px;height:54px"><b></b><s></s></div>
+        <div class="band"></div><span class="tag" style="bottom:26px"><i class="b"></i>retro-os</span></div>
+    </div>
+    <div class="cmp">{{COMPARE:warm-paper,retro-os}}</div>
+  </div>
+</div></body></html>

@@ -1,0 +1,667 @@
+{
+ "v": 1,
+ "kind": "taste-index",
+ "id": "retro-os",
+ "date": "2026-12-07",
+ "tag": "inspiration",
+ "source": "retro-desk.example",
+ "pages": 1,
+ "method": "computed",
+ "notice": "This index keeps the reference's exact measured values, colours and font names, as first presented. Using them, changing them or replacing them is your call and your responsibility, including any rights in what you keep. Logos, brand names, imagery and written copy are never part of it, and font files are never downloaded or shipped: a font is named, with a free substitute.",
+ "picture": {
+  "text": "An early-80s desktop pinned to flat pink paper, every box a window",
+  "status": "inferred"
+ },
+ "principles": [
+  {
+   "key": "window",
+   "name": "Everything is a window",
+   "fact": "8 boxes carry a #1e1e1e title bar and 1px #1e1e1e border",
+   "why": "Boxes that read as windows make content feel like working software on a desktop, not a page of marketing.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "place",
+   "name": "Colour is a place",
+   "fact": "3 full-width sections, each one flat colour (#f386a1 55%, #1e1e1e 18%, #03aa5c 8%), hard cuts, no gradients",
+   "why": "A flat colour per section tells you where you are before you read a word.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "voices",
+   "name": "Two voices",
+   "fact": "Die Grotesk C for text, display; JetBrains Mono for machine decoration",
+   "why": "The face tells you who is speaking, so the kinds of text never blur together.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "corners",
+   "name": "Square corners",
+   "fact": "buttons, fields and boxes are all 0 px",
+   "why": "Square corners keep the grid exact and the look printed.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "edges",
+   "name": "Lines, not shadows",
+   "fact": "1px drawn borders and no shadows",
+   "why": "Depth comes from lines, so the page stays flat like print.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "always",
+   "name": "Something small is always running",
+   "fact": "10 loop(s), linear",
+   "why": "Constant small motion makes the page feel like a machine that is switched on.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  },
+  {
+   "key": "headlines",
+   "name": "Big, confident headlines",
+   "fact": "the largest headline is 6.82 times the body size",
+   "why": "One confident statement does the work of a picture.",
+   "status": "measured",
+   "whyStatus": "inferred",
+   "keep": true
+  }
+ ],
+ "colors": [
+  {
+   "hex": "#f386a1",
+   "name": "pink",
+   "jobs": [
+    "world: a full-width section colour (1 section, 55% of the height)",
+    "accent: large areas, buttons",
+    "button fill"
+   ],
+   "area": 0.58,
+   "text": 0,
+   "oklch": [
+    0.746,
+    0.135,
+    5
+   ],
+   "status": "measured",
+   "var": "--ti-color-world"
+  },
+  {
+   "hex": "#1e1e1e",
+   "name": "near-black",
+   "jobs": [
+    "world: a full-width section colour (1 section, 18% of the height)",
+    "ink: most text",
+    "window title bars",
+    "window borders",
+    "rules and borders"
+   ],
+   "area": 0.19,
+   "text": 0.7,
+   "oklch": [
+    0.235,
+    0.0,
+    90
+   ],
+   "status": "measured",
+   "var": "--ti-color-ink"
+  },
+  {
+   "hex": "#fefefe",
+   "name": "near-white",
+   "jobs": [
+    "ground: the page itself"
+   ],
+   "area": 0.13,
+   "text": 0,
+   "oklch": [
+    0.997,
+    0.0,
+    90
+   ],
+   "status": "measured",
+   "var": "--ti-color-ground"
+  },
+  {
+   "hex": "#03aa5c",
+   "name": "green",
+   "jobs": [
+    "world: a full-width section colour (1 section, 8% of the height)"
+   ],
+   "area": 0.08,
+   "text": 0,
+   "oklch": [
+    0.647,
+    0.165,
+    153
+   ],
+   "status": "measured",
+   "var": "--ti-color-world-2"
+  },
+  {
+   "hex": "#3d3d3d",
+   "name": "dark grey",
+   "jobs": [
+    "muted text: secondary lines and labels"
+   ],
+   "area": 0,
+   "text": 0.3,
+   "oklch": [
+    0.36,
+    0.0,
+    90
+   ],
+   "status": "measured",
+   "var": "--ti-color-muted"
+  },
+  {
+   "hex": "#c4c4c4",
+   "name": "light grey",
+   "jobs": [
+    "the 3px frame band inside windows"
+   ],
+   "area": 0,
+   "text": 0,
+   "oklch": [
+    0.82,
+    0.0,
+    90
+   ],
+   "status": "measured",
+   "var": "--ti-color-c-1"
+  }
+ ],
+ "type": [
+  {
+   "role": "display",
+   "from": "heading",
+   "family": "Die Grotesk C",
+   "share": 0.082,
+   "weights": [
+    500
+   ],
+   "sizes": [
+    150.0,
+    64.0
+   ],
+   "tracking": 0.0,
+   "case": "capitalize",
+   "lineHeight": 0.8,
+   "substitute": "Inter Tight",
+   "licence": "not known",
+   "generic": "sans",
+   "status": "measured",
+   "key": "display"
+  },
+  {
+   "role": "text",
+   "from": "body",
+   "family": "Die Grotesk C",
+   "share": 0.665,
+   "weights": [
+    400
+   ],
+   "sizes": [
+    22.0
+   ],
+   "tracking": 0.0,
+   "case": null,
+   "lineHeight": 1.2,
+   "substitute": "Inter",
+   "licence": "not known",
+   "generic": "sans",
+   "status": "measured",
+   "key": "text"
+  },
+  {
+   "role": "machine decoration",
+   "from": "noise",
+   "family": "JetBrains Mono",
+   "share": 0.253,
+   "weights": [
+    300
+   ],
+   "sizes": [
+    12.0
+   ],
+   "tracking": 0.0,
+   "case": null,
+   "lineHeight": null,
+   "substitute": "JetBrains Mono",
+   "licence": "open",
+   "generic": "mono",
+   "status": "measured",
+   "key": "machine"
+  }
+ ],
+ "components": [
+  {
+   "name": "window",
+   "rule": "1px #1e1e1e border, a #1e1e1e title bar 20 px tall, a #c4c4c4 body, square corners (8 on the page)",
+   "values": {
+    "bar": "#1e1e1e",
+    "barHeight": 20,
+    "body": "#c4c4c4",
+    "border": "1px #1e1e1e",
+    "radius": 0,
+    "count": 8
+   },
+   "status": "measured"
+  },
+  {
+   "name": "frame",
+   "rule": "a 3px band of #c4c4c4 on three sides inside a box, drawn with stacked boxes, no blur (5)",
+   "values": {
+    "band": "3px",
+    "color": "#c4c4c4",
+    "count": 5
+   },
+   "status": "measured"
+  },
+  {
+   "name": "button",
+   "kind": "button",
+   "rule": "#f386a1 fill, #111111 text, no border, square corners, 36 px tall, 12 px side padding, Die Grotesk C Medium 16 px 500 (2 on the page)",
+   "values": {
+    "bg": "#f386a1",
+    "text": "#111111",
+    "border": null,
+    "radius": 0,
+    "height": 36,
+    "padX": 12,
+    "family": "Die Grotesk C Medium",
+    "size": 16,
+    "weight": "500",
+    "case": null,
+    "tracking": 0,
+    "count": 2
+   },
+   "status": "measured"
+  },
+  {
+   "name": "edges",
+   "rule": "lines instead of shadows: 1px drawn borders, no shadows anywhere",
+   "values": {
+    "borders": {
+     "1px drawn": 60
+    }
+   },
+   "status": "measured"
+  }
+ ],
+ "motion": {
+  "feeling": {
+   "text": "Mechanical and constant: small things run on plain loops, and interface changes are simple fades.",
+   "status": "inferred"
+  },
+  "ui": {
+   "median": 500.0,
+   "durations": [
+    500.0
+   ],
+   "easing": "cubic-bezier(0.12, 0.23, 0.5, 1)",
+   "character": "eased",
+   "fadesOnly": true
+  },
+  "loops": {
+   "count": 10,
+   "durations": [
+    2000.0
+   ],
+   "easings": [
+    "linear"
+   ],
+   "character": "linear",
+   "basis": "animations that repeat forever (or run 2 s or longer, more than once): ambient motion, not UI timing"
+  },
+  "rules": [
+   {
+    "rule": "Interface changes take 500 ms with cubic-bezier(0.12, 0.23, 0.5, 1) (eased): colour and opacity fades only; nothing moves in space",
+    "basis": "7 transition layer(s)",
+    "status": "measured"
+   },
+   {
+    "rule": "No bounce or overshoot in any curve",
+    "basis": "every easing measured stays inside its start and end",
+    "status": "measured"
+   },
+   {
+    "rule": "Something is always running: 10 loop(s), linear, 2 s",
+    "basis": "animations that repeat forever (or run 2 s or longer, more than once): ambient motion, not UI timing",
+    "status": "measured"
+   }
+  ]
+ },
+ "voice": [
+  {
+   "rule": "Headlines: Title Case (8 of 11), about 4.4 words, 2 of 11 end with a period, numbers in 3 of 11, no emoji",
+   "basis": "11 headlines counted; no text kept",
+   "status": "measured"
+  },
+  {
+   "rule": "Buttons and links: Title Case (15 of 25), about 3.1 words, never end with a period, no emoji",
+   "basis": "25 buttons and links counted; no text kept",
+   "status": "measured"
+  },
+  {
+   "rule": "Paragraphs: about 12.6 words a sentence, speaks to the reader as \"you\" in 3 of 14 paragraphs, contractions in 3, no exclamation marks",
+   "basis": "14 paragraphs counted; no text kept",
+   "status": "measured"
+  }
+ ],
+ "never": [
+  {
+   "rule": "Rounded corners",
+   "basis": "every measured button, field and box is square",
+   "status": "measured"
+  },
+  {
+   "rule": "Gradients",
+   "basis": "no gradient on any element; sections change with hard cuts",
+   "status": "measured"
+  },
+  {
+   "rule": "Soft drop shadows",
+   "basis": "no blurred shadow anywhere on the page",
+   "status": "measured"
+  },
+  {
+   "rule": "Pure white (#ffffff) or pure black (#000000)",
+   "basis": "the ground is #fefefe and the ink is #1e1e1e",
+   "status": "measured"
+  },
+  {
+   "rule": "Headlines heavier than 500",
+   "basis": "Die Grotesk C headlines are set at 500",
+   "status": "measured"
+  },
+  {
+   "rule": "Emoji in headlines, buttons or navigation",
+   "basis": "none in any measured headline, button or link",
+   "status": "measured"
+  },
+  {
+   "rule": "Exclamation marks",
+   "basis": "none in headlines, buttons, navigation or paragraphs",
+   "status": "measured"
+  },
+  {
+   "rule": "Bounce or overshoot",
+   "basis": "no measured curve passes its end value",
+   "status": "measured"
+  }
+ ],
+ "unsure": [
+  "motionMedianMs: low confidence (CSS transitions and Web Animations only; canvas drawing and states that need interaction are not visible)"
+ ],
+ "measured": {
+  "radius": {
+   "control": {
+    "px": 0,
+    "count": 6,
+    "share": 1.0,
+    "confidence": "high",
+    "values": {
+     "0": 6
+    }
+   },
+   "container": {
+    "px": 0,
+    "count": 4,
+    "share": 1.0,
+    "confidence": "medium",
+    "values": {
+     "0": 4
+    }
+   },
+   "ignored": {},
+   "basis": "controls (buttons, inputs) and containers (cards, dialogs, menus) apart; inline links, badges, decorative pills and images ignored",
+   "mostCommon": 0,
+   "roundnessDial": 6
+  },
+  "depth": {
+   "shadows": [],
+   "hint": "borders",
+   "levels": [],
+   "rings": 0,
+   "ignored": {},
+   "count": 60,
+   "confidence": "high",
+   "basis": "60 bordered box(es); white or transparent fades, glows, insets and text shadows ignored",
+   "borders": {
+    "1px drawn": 60
+   },
+   "frames": [
+    {
+     "band": "3px",
+     "color": "#c4c4c4",
+     "count": 5
+    }
+   ],
+   "windows": [
+    {
+     "bar": "#1e1e1e",
+     "barHeight": 20,
+     "body": "#c4c4c4",
+     "border": "1px #1e1e1e",
+     "radius": 0,
+     "count": 8
+    }
+   ],
+   "windowCount": 8
+  },
+  "air": 0.63,
+  "blankRows": 0.17,
+  "whitespace": 0.8,
+  "layout": {
+   "docHeight": 11000,
+   "maxTextWidth": 600
+  },
+  "surfaces": {
+   "pageBg": "#fefefe",
+   "areas": [
+    {
+     "hex": "#f386a1",
+     "share": 0.58,
+     "oklch": [
+      0.746,
+      0.135,
+      5
+     ],
+     "chromatic": true
+    },
+    {
+     "hex": "#1e1e1e",
+     "share": 0.19,
+     "oklch": [
+      0.235,
+      0.0,
+      90
+     ],
+     "chromatic": false
+    },
+    {
+     "hex": "#fefefe",
+     "share": 0.13,
+     "oklch": [
+      0.997,
+      0.0,
+      90
+     ],
+     "chromatic": false
+    },
+    {
+     "hex": "#03aa5c",
+     "share": 0.08,
+     "oklch": [
+      0.647,
+      0.165,
+      153
+     ],
+     "chromatic": true
+    }
+   ],
+   "text": [
+    {
+     "hex": "#1e1e1e",
+     "share": 0.7,
+     "oklch": [
+      0.235,
+      0.0,
+      90
+     ],
+     "chromatic": false
+    },
+    {
+     "hex": "#3d3d3d",
+     "share": 0.3,
+     "oklch": [
+      0.36,
+      0.0,
+      90
+     ],
+     "chromatic": false
+    }
+   ],
+   "textShare": 0.05,
+   "chromaticShare": 0.66,
+   "chromaticBackground": 0.66,
+   "chromaticText": 0.0,
+   "worlds": [
+    {
+     "hex": "#f386a1",
+     "share": 0.545,
+     "oklch": [
+      0.746,
+      0.135,
+      5
+     ],
+     "chromatic": true,
+     "sections": 1
+    },
+    {
+     "hex": "#1e1e1e",
+     "share": 0.182,
+     "oklch": [
+      0.235,
+      0.0,
+      90
+     ],
+     "chromatic": false,
+     "sections": 1
+    },
+    {
+     "hex": "#03aa5c",
+     "share": 0.082,
+     "oklch": [
+      0.647,
+      0.165,
+      153
+     ],
+     "chromatic": true,
+     "sections": 1
+    }
+   ],
+   "order": [
+    "#f386a1",
+    "#03aa5c",
+    "#1e1e1e"
+   ],
+   "colourIsPlace": true,
+   "gradients": 0,
+   "imagery": null,
+   "whitespace": 0.8,
+   "blankRows": 0.17,
+   "air": 0.63,
+   "confidence": "medium",
+   "basis": "area of each background colour on a 16 px grid over the whole page (document order approximates paint order)"
+  }
+ },
+ "variables": {
+  "--ti-color-world": "#f386a1",
+  "--ti-color-ink": "#1e1e1e",
+  "--ti-color-ground": "#fefefe",
+  "--ti-color-world-2": "#03aa5c",
+  "--ti-color-muted": "#3d3d3d",
+  "--ti-color-c-1": "#c4c4c4",
+  "--ti-color-accent": "var(--ti-color-world)",
+  "--ti-font-display": "\"Die Grotesk C\", \"Inter Tight\", system-ui, sans-serif",
+  "--ti-size-display": "150px",
+  "--ti-weight-display": "500",
+  "--ti-tracking-display": "0em",
+  "--ti-leading-display": "0.8",
+  "--ti-case-display": "capitalize",
+  "--ti-font-text": "\"Die Grotesk C\", \"Inter\", system-ui, sans-serif",
+  "--ti-size-text": "22px",
+  "--ti-weight-text": "400",
+  "--ti-tracking-text": "0em",
+  "--ti-leading-text": "1.2",
+  "--ti-font-machine": "\"JetBrains Mono\", ui-monospace, monospace",
+  "--ti-size-machine": "12px",
+  "--ti-weight-machine": "300",
+  "--ti-tracking-machine": "0em",
+  "--ti-radius-control": "0px",
+  "--ti-radius-container": "0px",
+  "--ti-border-width": "1px",
+  "--ti-color-border": "#1e1e1e",
+  "--ti-shadow": "none",
+  "--ti-shadow-card": "none",
+  "--ti-frame-band": "3px",
+  "--ti-window-bar-height": "20px",
+  "--ti-block-gap": "0.63em",
+  "--ti-measure": "600px",
+  "--ti-duration-ui": "500ms",
+  "--ti-ease-ui": "cubic-bezier(0.12, 0.23, 0.5, 1)",
+  "--ti-duration-loop": "2000ms",
+  "--ti-ease-loop": "linear"
+ },
+ "dials": {
+  "roundness": 6,
+  "density": 52,
+  "depth": 8,
+  "colorfulness": 82,
+  "energy": 35
+ },
+ "scale": {
+  "dials": {
+   "roundness": {
+    "value": 6,
+    "confidence": "high",
+    "basis": "most common control radius 0"
+   },
+   "density": {
+    "value": 52,
+    "confidence": "high",
+    "basis": "body 22px, blocks 0.63 type sizes apart, 17% of the height blank"
+   },
+   "depth": {
+    "value": 8,
+    "confidence": "high",
+    "basis": "borders"
+   },
+   "colorfulness": {
+    "value": 82,
+    "confidence": "high",
+    "basis": "top accent HCT chroma 48.7, 66.0% of the page in colour"
+   },
+   "energy": {
+    "value": 35,
+    "confidence": "medium",
+    "basis": "only colour and opacity fades, median 500ms; 10 loop(s) always running, linear"
+   }
+  },
+  "notes": [
+   "Brand presence is never inferred: it starts at 50 and is yours to decide."
+  ]
+ }
+}
